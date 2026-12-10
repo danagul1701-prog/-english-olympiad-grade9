@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9-сынып · Олимпиадаға дайындық</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#192638;background:#f2f5f9;--navy:#142a47;--blue:#1759ad;--border:#d9e2ee}
+*{box-sizing:border-box}body{margin:0}button,select,input,textarea{font:inherit}header{background:var(--navy);color:white;padding:clamp(1.4rem,5vw,3.5rem) 1rem}header>div,main,.nav-inner{max-width:850px;margin:auto}header p{color:#c5dcff;margin:0 0 .55rem}h1{font-size:clamp(1.75rem,5vw,3rem);line-height:1.07;margin:0}header .intro{margin:1rem 0 0;color:#e2edfa}.nav{background:white;border-bottom:1px solid var(--border);padding:.6rem 1rem}.nav-inner,.actions{display:flex;flex-wrap:wrap;gap:.5rem}.nav button{flex:1 1 auto}main{padding:1rem 1rem 4rem}.panel,.group{background:white;border:1px solid var(--border);border-radius:16px;padding:clamp(.9rem,3vw,1.6rem);margin:1rem 0}.group h3{margin:0 0 .7rem}.passage{background:#eef4fb;padding:.65rem 1rem;border-radius:10px;line-height:1.6}.passage p{margin:.45rem 0}.passage img{width:100%;display:block;margin:.6rem 0}.question{border:0;border-top:1px solid var(--border);padding:.8rem 0 0;margin:1rem 0 0;min-width:0}.prompt{font-weight:650;margin:0 0 .65rem;line-height:1.45}.number{color:var(--blue);margin-right:.45rem}.choices{display:grid;gap:.35rem}.choice{padding:.52rem .65rem;border:1px solid var(--border);border-radius:8px;display:flex;gap:.55rem;align-items:baseline;cursor:pointer}.choice:has(input:checked){background:#e9f2ff;border-color:#5c87bc}.choice input{accent-color:var(--blue)}button{cursor:pointer;background:white;color:var(--navy);border:1px solid #a9bacf;border-radius:8px;padding:.65rem .9rem;font-weight:650}button.primary,button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #3978c8;outline-offset:2px}input[type=text],select,textarea{border:1px solid #a9bacf;border-radius:8px;padding:.65rem;max-width:100%;color:inherit;background:white}textarea{width:100%;min-height:180px;resize:vertical}audio{display:block;width:min(100%,400px);margin:.75rem 0}details{margin:.75rem 0;white-space:pre-line}summary{cursor:pointer;font-weight:650}.feedback{padding:.6rem .75rem;border-radius:8px;margin:.65rem 0 0;line-height:1.5}.good{color:#14532d;background:#e4f5ea}.bad{color:#84231f;background:#fcebea}.muted{color:#43556c}.score{font-size:1.22rem;font-weight:750}.writing-prompt{white-space:pre-line;line-height:1.6}.summary-list{padding-left:1.3rem}.summary-list li{margin:.35rem 0}[hidden]{display:none!important}
+
+.step-controls{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
+.step-status{margin:.25rem 0 .75rem;font-weight:700;color:var(--blue)}
+.step-meter{width:100%;height:.65rem;accent-color:var(--blue);display:block;margin-bottom:1rem}
+button:disabled{opacity:.48;cursor:default}
+.choice{min-height:48px;align-items:center}
+.choice input{width:18px;height:18px;flex:none}
+button, select, input[type=text]{min-height:46px}
+input[type=text]{width:100%}
+@media(max-width:550px){
+header{padding:1.25rem 1rem}.nav-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+main{padding:.5rem .75rem calc(1rem + env(safe-area-inset-bottom))}
+.panel,.group{margin:.75rem 0} .choice{padding:.68rem}
+.group h3{font-size:1.1rem}.step-controls button{padding:.6rem .45rem}
+}
+</style>
+</head>
+<body>
+<header><div><p>9-СЫНЫП · АҒЫЛШЫН ТІЛІ</p><h1>Олимпиадаға дайындық</h1><p class="intro">2-нұсқа · 90 минут · Use of English 50 балл + Writing 50 балл</p></div></header>
+<nav class="nav" aria-label="Олимпиада бөлімдері"><div class="nav-inner" id="nav"></div></nav>
+<main>
+<div id="results" class="panel" hidden aria-live="polite"></div>
+<section id="content" aria-label="Тапсырмалар"></section>
+<div class="panel">
+<p id="progress" class="muted" aria-live="polite"></p>
+<div class="actions">
+<button id="check" class="primary">Тестті тексеру</button>
+<button id="review" hidden>Қатемен жұмыс</button>
+<button id="back" hidden>Барлық сұраққа оралу</button>
+</div>
+</div>
+</main>
+<script>
+const groups = [{"section": "Use of English", "start": 1, "title": "Find the extra word", "intro": "<p>Type the one unnecessary word in each numbered line. Example: “We can to start now.” → to. Read the lines as one short report.</p>", "questions": [{"id": "daryn-1", "n": 1, "prompt": "Our school decided to set up a small tool library for families in the neighbourhood as well too.", "choices": [], "answers": ["too"], "note": "As well already means too."}, {"id": "daryn-2", "n": 2, "prompt": "Instead of buying items they rarely use, families can borrow them for a few of days.", "choices": [], "answers": ["of"], "note": "Use a few directly before a plural noun."}, {"id": "daryn-3", "n": 3, "prompt": "At first, some parents were not sure whether did the scheme would attract enough members.", "choices": [], "answers": ["did"], "note": "After whether, use statement word order."}, {"id": "daryn-4", "n": 4, "prompt": "They donated more than forty tools, which they had found them in cupboards and garages.", "choices": [], "answers": ["them"], "note": "Which is already the object of found."}, {"id": "daryn-5", "n": 5, "prompt": "The volunteers asked every borrower to sign a form before to taking anything home.", "choices": [], "answers": ["to"], "note": "Before can be followed directly by an -ing form."}, {"id": "daryn-6", "n": 6, "prompt": "Within a month, the school had received enough spare tools to be open a second collection point.", "choices": [], "answers": ["be"], "note": "Use the active infinitive to open."}, {"id": "daryn-7", "n": 7, "prompt": "The organisers hope to expand the scheme as soon as the new volunteer team will arrives.", "choices": [], "answers": ["will"], "note": "Use the present simple after as soon as for future time."}, {"id": "daryn-8", "n": 8, "prompt": "They also plan to run workshops where students can learn how to repair broken things by themselves own.", "choices": [], "answers": ["own"], "note": "By themselves is the complete expression."}]}, {"section": "Use of English", "start": 9, "title": "Word formation", "intro": "<p>Use the capitalised word in brackets to form ONE word that fits the gap. Example: The instructions were ___ (HELP). → helpful.</p>", "questions": [{"id": "daryn-9", "n": 9, "prompt": "Our survey looked at ways to make public transport more ___ for people with limited mobility. (ACCESS)", "choices": [], "answers": ["accessible"], "note": "Accessible is the adjective after make something more."}, {"id": "daryn-10", "n": 10, "prompt": "The bus service has become more ___ since the timetable changed. (RELY)", "choices": [], "answers": ["reliable"], "note": "Reliable describes a service you can depend on."}, {"id": "daryn-11", "n": 11, "prompt": "The ___ of secure bike racks outside the station encouraged more people to cycle. (INSTALL)", "choices": [], "answers": ["installation"], "note": "The noun names the process of putting equipment in place."}, {"id": "daryn-12", "n": 12, "prompt": "The first trial was ___ because the instructions were unclear. (SUCCESS)", "choices": [], "answers": ["unsuccessful"], "note": "The prefix un- makes the adjective negative."}, {"id": "daryn-13", "n": 13, "prompt": "Please read all the safety signs ___ before entering the workshop. (CARE)", "choices": [], "answers": ["carefully"], "note": "The adverb describes how to read."}, {"id": "daryn-14", "n": 14, "prompt": "Several local businesses made a financial ___ to improve the playground. (CONTRIBUTE)", "choices": [], "answers": ["contribution"], "note": "A financial contribution is money given to help."}, {"id": "daryn-15", "n": 15, "prompt": "The committee is looking for an ___ way to reduce paper waste without increasing costs. (ECONOMY)", "choices": [], "answers": ["economical"], "note": "Economical means avoiding unnecessary cost or waste."}, {"id": "daryn-16", "n": 16, "prompt": "The town made real progress after months of ___ between residents and officials. (COOPERATE)", "choices": [], "answers": ["cooperation", "co-operation"], "note": "Both spellings are accepted."}, {"id": "daryn-17", "n": 17, "prompt": "It would be ___ to expect volunteers to fix every problem in a single afternoon. (REAL)", "choices": [], "answers": ["unrealistic"], "note": "Unrealistic means unlikely to be achieved."}, {"id": "daryn-18", "n": 18, "prompt": "The students presented their findings with growing ___. (CONFIDENT)", "choices": [], "answers": ["confidence"], "note": "A noun is required after with growing."}]}, {"section": "Use of English", "start": 19, "title": "Verb forms", "intro": "<p>Complete each sentence with the correct form of the verb in brackets. Use one or more words. Example: Mia ___ before we called (LEAVE). → had left.</p>", "questions": [{"id": "daryn-19", "n": 19, "prompt": "By the time we arrived, the caretaker ___ the main gate. (LOCK)", "choices": [], "answers": ["had locked"], "note": "The locking happened before another past event."}, {"id": "daryn-20", "n": 20, "prompt": "At nine last night, I ___ for today’s debate when the lights went out. (PREPARE)", "choices": [], "answers": ["was preparing"], "note": "The action was in progress when it was interrupted."}, {"id": "daryn-21", "n": 21, "prompt": "Since the club opened in September, more than eighty students ___ it. (JOIN)", "choices": [], "answers": ["have joined"], "note": "Since connects a past starting point to the present."}, {"id": "daryn-22", "n": 22, "prompt": "The new sports hall ___ last year. (BUILD)", "choices": [], "answers": ["was built"], "note": "Use the past simple passive for a completed past event."}, {"id": "daryn-23", "n": 23, "prompt": "If I ___ the answer, I would explain it to you. (KNOW)", "choices": [], "answers": ["knew"], "note": "Use past simple in the if-clause of a second conditional."}, {"id": "daryn-24", "n": 24, "prompt": "I can give you my notes as soon as I ___ them. (FINISH)", "choices": [], "answers": ["finish", "have finished"], "note": "Present simple and present perfect are possible here."}, {"id": "daryn-25", "n": 25, "prompt": "By this time next Friday, the team ___ all three practice rounds. (COMPLETE)", "choices": [], "answers": ["will have completed"], "note": "The future perfect describes completion by a future point."}]}];
+const sections = ['Use of English','Writing'];
+const questions = groups.flatMap(group => group.questions);
+const writing = [["A · Story", "Start with “When we opened the box, we realised it belonged to someone else.” Explain why it was there, what you decided to do and how the story ended."], ["B · An article for your school website", "Suggest an activity that would help new students feel welcome. Explain how it would work, who would help and how you would know it was successful."], ["C · An opinion essay", "Should schools give students more time for independent projects? Give your position, explain two reasons and respond to one possible objection."], ["D · An email asking for advice", "A friend abroad has offered to help you practise English online. Explain the difficulties you face, suggest two activities you could do together and ask for advice about planning your sessions."], ["E · A letter of complaint", "You booked a place at a weekend workshop, but the programme was very different from the advertisement. Explain what was promised, what happened, and what you would like the organiser to do."]];
+const answers = new Map();
+let checked = new Map();
+let retry = null;
+let retryResult = null;
+let current = sections[0];
+let topic = 0;
+let draft = '';
+let position = 0;
+let updateStep = null;
+const storageKey = 'english-olympiad-grade9-practice-02';
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  if (Array.isArray(saved.answers)) for (const [id,value] of saved.answers) answers.set(id,value);
+  if (typeof saved.draft === 'string') draft = saved.draft;
+  if (writing[saved.topic]) topic = saved.topic;
+} catch {
+  // Some browsers restrict storage for standalone files.
+}
+function saveProgress() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify({answers:[...answers],draft,topic}));
+  } catch {
+    // The current session remains usable when storage is unavailable.
+  }
+}
+const byId = id => document.getElementById(id);
+const el = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+const normalize = value => (value || '').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g,' ');
+const correct = (question, value) => question.answers.some(answer => normalize(answer) === normalize(value));
+const misses = () => questions.filter(q => !checked.get(q.id)?.ok);
+function progress() {
+  const source = retry ?? answers;
+  const total = retry ? misses().length : questions.length;
+  byId('progress').textContent = 'Жауап берілді: ' + [...source.values()].filter(v => normalize(v)).length + ' / ' + total;
+}
+function feedback(question, result) {
+  const box = el('div', undefined, 'feedback ' + (result.ok ? 'good' : 'bad'));
+  const label = result.ok ? '✓ Дұрыс' : '✗ Бұрыс';
+  box.append(el('strong', label));
+  if (!result.ok) {
+    box.append(el('div', 'Сенің жауабың: ' + result.value.trim()));
+    box.append(el('div', 'Дұрыс жауап: ' + question.answers[0]));
+  }
+  if (question.note) box.append(el('div', question.note));
+  return box;
+}
+function questionCard(question, group) {
+  const box = el('fieldset', undefined, 'question');
+  const prompt = el('p', undefined, 'prompt');
+  prompt.id = 'prompt-' + question.id;
+  prompt.append(el('span', question.n + '.', 'number'), question.prompt);
+  box.setAttribute('aria-labelledby', prompt.id);
+  box.append(prompt);
+  const source = retry ?? answers;
+  const readValue = () => source.get(question.id) || '';
+  const writeValue = value => {
+    source.set(question.id,value);
+    if (!retry) saveProgress();
+    box.querySelector('.feedback')?.remove();
+    progress();
+  };
+  if (question.choices.length) {
+    const options = el('div', undefined, 'choices');
+    question.choices.forEach((choice, i) => {
+      const label = el('label', undefined, 'choice');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = question.id;
+      input.value = choice;
+      input.checked = readValue() === choice;
+      input.addEventListener('change', () => writeValue(choice));
+      const prefix = group.section === 'Use of English' || group.section === 'Listening' ? 'ABC'[i] + '. ' : '';
+      label.append(input, el('span', prefix + choice));
+      options.append(label);
+    });
+    box.append(options);
+  } else {
+    const input = el('input');
+    input.type = 'text';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.placeholder = 'Жауабыңды жаз';
+    input.setAttribute('aria-labelledby', prompt.id);
+    input.value = readValue();
+    input.addEventListener('input', () => writeValue(input.value));
+    box.append(input);
+  }
+  const result = (retry ? retryResult : checked)?.get(question.id);
+  if (normalize(result?.value) && result.value === readValue()) box.append(feedback(question, result));
+  return box;
+}
+function writingPanel() {
+  const panel = el('div', undefined, 'panel');
+  panel.append(el('h2','Writing'), el('p','Choose ONE question (A–E). Write 130–150 words in full sentences and organise your ideas in paragraphs.'));
+  panel.append(el('p','Writing · 50 балл. Мұғалім мазмұнды, құрылымды, сөз қолданысын және грамматиканы бағалайды.','muted'));
+  const select = el('select');
+  select.setAttribute('aria-label','Writing тақырыбы');
+  writing.forEach(([title],i) => { const option = el('option',title); option.value=i; select.append(option); });
+  select.value = topic;
+  const prompt = el('p', writing[topic][1], 'writing-prompt');
+  select.addEventListener('change', () => { topic = Number(select.value); prompt.textContent = writing[topic][1]; saveProgress(); });
+  const area = el('textarea');
+  area.placeholder = 'Write your answer here…';
+  area.setAttribute('aria-label','Writing жауабы');
+  area.value = draft;
+  const count = el('p',undefined,'muted');
+  const updateCount = () => { count.textContent = 'Сөз саны: ' + (draft.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || []).length + ' / 130–150'; };
+  area.addEventListener('input', () => { draft = area.value; updateCount(); saveProgress(); });
+  updateCount();
+  panel.append(select,prompt,area,count);
+  return panel;
+}
+function render() {
+  const nav = byId('nav');
+  nav.replaceChildren();
+  sections.forEach(section => {
+    const button = el('button',section);
+    button.setAttribute('aria-pressed', String(!retry && current === section));
+    button.onclick = () => {
+      if (retry) closeReview();
+      current=section;
+      position=0;
+      render();
+    };
+    nav.append(button);
+  });
+  const content = byId('content');
+  content.replaceChildren();
+  content.append(el('h2', retry ? 'Қатемен жұмыс' : current));
+  if (retry) content.append(el('p','Қате және бос қалған сұрақтарға қайта жауап бер. Алғашқы тест нәтижесі сақталады.'));
+  if (!retry && current === 'Writing') content.append(writingPanel());
+  const shown = retry ? misses() : groups.filter(group => group.section === current).flatMap(group => group.questions);
+  position = Math.min(position,Math.max(0,shown.length - 1));
+  const stepStatus = el('p',undefined,'step-status');
+  stepStatus.setAttribute('aria-live','polite');
+  const meter = el('progress',undefined,'step-meter');
+  meter.setAttribute('aria-label','Сұрақтар бойынша ілгерілеу');
+  meter.max = shown.length || 1;
+  if (shown.length) content.append(stepStatus,meter);
+  const cards = [];
+  const reviewIds = retry ? new Set(misses().map(q => q.id)) : null;
+  for (const group of groups) {
+    const items = retry ? group.questions.filter(q => reviewIds.has(q.id)) : group.section === current ? group.questions : [];
+    if (!items.length) continue;
+    const card = el('article',undefined,'group');
+    card.append(el('h3', (retry ? group.section + ' · ' : '') + group.title));
+    const passage = el('div',undefined,'passage');
+    passage.innerHTML = group.intro;
+    card.append(passage);
+    if (group.audio) {
+      const player = el('audio');
+      player.src = group.audio;
+      player.controls = true;
+      player.preload = 'none';
+      player.setAttribute('aria-label',group.title);
+      card.append(player);
+      if (checked.size) {
+        const details = el('details');
+        details.append(el('summary','Аудиомәтін'),el('div',group.script));
+        card.append(details);
+      }
+    }
+    const fields = items.map(q => ({id:q.id,field:questionCard(q,group)}));
+    for (const {field} of fields) card.append(field);
+    cards.push({card,fields});
+    content.append(card);
+  }
+  const controls = el('div',undefined,'step-controls');
+  const prev = el('button','← Алдыңғы');
+  const next = el('button','Келесі →','primary');
+  controls.append(prev,next);
+  const move = delta => {
+    const oldCard = cards.find(({card}) => !card.hidden);
+    position += delta;
+    updateStep();
+    if (oldCard?.card.hidden) {
+      for (const player of oldCard.card.querySelectorAll('audio')) player.pause();
+    }
+    stepStatus.scrollIntoView({block:'start'});
+  };
+  prev.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  updateStep = () => {
+    if (!shown.length) return;
+    const active = shown[position].id;
+    for (const {card,fields} of cards) {
+      card.hidden = !fields.some(({id}) => id === active);
+      for (const {id,field} of fields) field.hidden = id !== active;
+    }
+    stepStatus.textContent = 'Сұрақ ' + (position + 1) + ' / ' + shown.length;
+    meter.value = position + 1;
+    prev.disabled = position === 0;
+    next.disabled = position >= shown.length - 1;
+  };
+  if (shown.length) content.append(controls);
+  updateStep();
+  byId('review').hidden = !!retry || !checked.size || !misses().length;
+  byId('back').hidden = !retry;
+  byId('check').textContent = retry ? 'Қайта тексеру' : 'Тестті тексеру';
+  progress();
+}
+function score(source, items) {
+  return new Map(items.map(q => [q.id, {value:source.get(q.id),ok:correct(q,source.get(q.id))}]));
+}
+function showResults() {
+  const box = byId('results');
+  const result = retry ? retryResult : checked;
+  box.hidden = !result?.size;
+  box.replaceChildren();
+  if (box.hidden) return;
+  const right = [...result.values()].filter(v => v.ok).length;
+  box.append(el('div',(retry ? 'Қайта орындау: ' : 'Тест нәтижесі: ') + (right * 2) + ' / ' + (result.size * 2) + ' балл','score'));
+  if (!retry) {
+    const list = el('ul',undefined,'summary-list');
+    groups.forEach(group => {
+      const points = group.questions.filter(q => result.get(q.id).ok).length * 2;
+      list.append(el('li',group.title + ' · ' + points + ' / ' + (group.questions.length * 2)));
+    });
+    box.append(list);
+    const blank = [...result.values()].filter(v => !normalize(v.value)).length;
+    if (blank) box.append(el('p','Әлі жауап берілмеген сұрақтар: ' + blank + '. Оларды жалғастырып, тестті қайта тексере аласың.','muted'));
+    if (misses().length) {
+      const button = el('button','Қатемен жұмыс','primary');
+      button.onclick = openReview;
+      box.append(button);
+    }
+  }
+}
+function openReview() {
+  retry = new Map();
+  position = 0;
+  retryResult = null;
+  render();
+  showResults();
+  byId('content').scrollIntoView();
+}
+function closeReview() {
+  retry = null;
+  position = 0;
+  retryResult = null;
+  showResults();
+}
+byId('check').onclick = () => {
+  if (retry) retryResult = score(retry,misses());
+  else {
+    checked = score(answers,questions);
+    if (current === 'Writing') current = sections[0];
+  }
+  render();
+  showResults();
+  byId('results').scrollIntoView();
+};
+byId('review').onclick = openReview;
+byId('back').onclick = () => { closeReview(); render(); };
+render();
+</script>
+</body>
+</html>
