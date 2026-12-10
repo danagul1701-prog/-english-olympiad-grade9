@@ -86,10 +86,10 @@ function progress() {
 }
 function feedback(question, result) {
   const box = el('div', undefined, 'feedback ' + (result.ok ? 'good' : 'bad'));
-  const label = result.ok ? '✓ Дұрыс' : result.value?.trim() ? '✗ Бұрыс' : '– Жауап берілмеді';
+  const label = result.ok ? '✓ Дұрыс' : '✗ Бұрыс';
   box.append(el('strong', label));
   if (!result.ok) {
-    box.append(el('div', 'Сенің жауабың: ' + (result.value?.trim() || '—')));
+    box.append(el('div', 'Сенің жауабың: ' + result.value.trim()));
     box.append(el('div', 'Дұрыс жауап: ' + question.answers[0]));
   }
   if (question.note) box.append(el('div', question.note));
@@ -137,7 +137,7 @@ function questionCard(question, group) {
     box.append(input);
   }
   const result = (retry ? retryResult : checked)?.get(question.id);
-  if (result && (result.value || '') === readValue()) box.append(feedback(question, result));
+  if (normalize(result?.value) && result.value === readValue()) box.append(feedback(question, result));
   return box;
 }
 function writingPanel() {
@@ -268,7 +268,8 @@ function showResults() {
       list.append(el('li',section + ' · ' + items.filter(q => result.get(q.id).ok).length + ' / 20'));
     });
     box.append(list);
-    box.append(el('p','Бос қалған сұрақтар: ' + [...result.values()].filter(v => !normalize(v.value)).length,'muted'));
+    const blank = [...result.values()].filter(v => !normalize(v.value)).length;
+    if (blank) box.append(el('p','Әлі жауап берілмеген сұрақтар: ' + blank + '. Оларды жалғастырып, тестті қайта тексере аласың.','muted'));
     if (misses().length) {
       const button = el('button','Қатемен жұмыс','primary');
       button.onclick = openReview;
