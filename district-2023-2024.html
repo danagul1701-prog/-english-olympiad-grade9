@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9-сынып · Олимпиадаға дайындық</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#192638;background:#f2f5f9;--navy:#142a47;--blue:#1759ad;--border:#d9e2ee}
+*{box-sizing:border-box}body{margin:0}button,select,input,textarea{font:inherit}header{background:var(--navy);color:white;padding:clamp(1.4rem,5vw,3.5rem) 1rem}header>div,main,.nav-inner{max-width:850px;margin:auto}header p{color:#c5dcff;margin:0 0 .55rem}h1{font-size:clamp(1.75rem,5vw,3rem);line-height:1.07;margin:0}header .intro{margin:1rem 0 0;color:#e2edfa}.nav{background:white;border-bottom:1px solid var(--border);padding:.6rem 1rem}.nav-inner,.actions{display:flex;flex-wrap:wrap;gap:.5rem}.nav button{flex:1 1 auto}main{padding:1rem 1rem 4rem}.panel,.group{background:white;border:1px solid var(--border);border-radius:16px;padding:clamp(.9rem,3vw,1.6rem);margin:1rem 0}.group h3{margin:0 0 .7rem}.passage{background:#eef4fb;padding:.65rem 1rem;border-radius:10px;line-height:1.6}.passage p{margin:.45rem 0}.passage img{width:100%;display:block;margin:.6rem 0}.question{border:0;border-top:1px solid var(--border);padding:.8rem 0 0;margin:1rem 0 0;min-width:0}.prompt{font-weight:650;margin:0 0 .65rem;line-height:1.45}.number{color:var(--blue);margin-right:.45rem}.choices{display:grid;gap:.35rem}.choice{padding:.52rem .65rem;border:1px solid var(--border);border-radius:8px;display:flex;gap:.55rem;align-items:baseline;cursor:pointer}.choice:has(input:checked){background:#e9f2ff;border-color:#5c87bc}.choice input{accent-color:var(--blue)}button{cursor:pointer;background:white;color:var(--navy);border:1px solid #a9bacf;border-radius:8px;padding:.65rem .9rem;font-weight:650}button.primary,button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #3978c8;outline-offset:2px}input[type=text],select,textarea{border:1px solid #a9bacf;border-radius:8px;padding:.65rem;max-width:100%;color:inherit;background:white}textarea{width:100%;min-height:180px;resize:vertical}audio{display:block;width:min(100%,400px);margin:.75rem 0}details{margin:.75rem 0;white-space:pre-line}summary{cursor:pointer;font-weight:650}.feedback{padding:.6rem .75rem;border-radius:8px;margin:.65rem 0 0;line-height:1.5}.good{color:#14532d;background:#e4f5ea}.bad{color:#84231f;background:#fcebea}.muted{color:#43556c}.score{font-size:1.22rem;font-weight:750}.writing-prompt{white-space:pre-line;line-height:1.6}.summary-list{padding-left:1.3rem}.summary-list li{margin:.35rem 0}[hidden]{display:none!important}
+
+.step-controls{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
+.step-status{margin:.25rem 0 .75rem;font-weight:700;color:var(--blue)}
+.step-meter{width:100%;height:.65rem;accent-color:var(--blue);display:block;margin-bottom:1rem}
+button:disabled{opacity:.48;cursor:default}
+.choice{min-height:48px;align-items:center}
+.choice input{width:18px;height:18px;flex:none}
+button, select, input[type=text]{min-height:46px}
+input[type=text]{width:100%}
+@media(max-width:640px){
+  header{padding:1.15rem .85rem}
+  .nav{padding:.5rem .65rem}
+  .nav-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nav button{padding:.45rem .2rem;font-size:.84rem;line-height:1.15}
+  main{padding:.45rem .75rem calc(1rem + env(safe-area-inset-bottom))}
+  .panel,.group{margin:.75rem 0}
+  .group h3{font-size:1.1rem}
+  .choice{padding:.7rem;min-height:52px}
+  .choice span,.prompt,.passage,.feedback{overflow-wrap:anywhere}
+  input[type=text],select,textarea{font-size:16px}
+  .step-controls{
+    position:sticky;bottom:0;z-index:1;margin:1rem -.75rem 0;
+    padding:.55rem .75rem calc(.55rem + env(safe-area-inset-bottom));
+    background:#f2f5f9;border-top:1px solid var(--border)
+  }
+  .step-controls button{min-height:48px;padding:.55rem .35rem;font-size:.9rem}
+  #results button,#review,#back{min-height:48px}
+  .step-status,#results{scroll-margin-top:.65rem}
+}
+.reading-passage{white-space:normal;margin:0}
+.reading-passage>.passage{margin-top:.5rem}
+</style>
+</head>
+<body>
+<header><div><p>9-СЫНЫП · АҒЫЛШЫН ТІЛІ</p><h1>Олимпиадаға дайындық</h1><p class="intro">Аудандық кезең · 2023–2024 · Reading 20 + Use of English 20 + Writing 40</p></div></header>
+<nav class="nav" aria-label="Олимпиада бөлімдері"><div class="nav-inner" id="nav"></div></nav>
+<main>
+<div id="results" class="panel" hidden aria-live="polite"></div>
+<section id="content" aria-label="Тапсырмалар"></section>
+<div class="panel">
+<p id="progress" class="muted" aria-live="polite"></p>
+<div class="actions">
+<button id="check" class="primary">Тестті тексеру</button>
+<button id="review" hidden>Қатемен жұмыс</button>
+<button id="back" hidden>Барлық сұраққа оралу</button>
+</div>
+</div>
+</main>
+<script>
+const groups = [{"section": "Reading", "title": "Task 1 · Zara’s letter", "intro": "<p>Read the letter and choose the correct answer.</p><p>Hi Miranda How are things? I&#x27;m so sorry I couldn&#x27;t come to your party. My mum wasn&#x27;t well so I had to stay and look after my little brother. A New Year&#x27;s Eve party sounds fantastic! I won&#x27;t let anything keep me from your next party. I promise I&#x27;ll be there!</p><p>I think any weight loss should be taken gradually. Try to eat lighter meals and don&#x27;t eat late at night. You could start some gentle exercise like walking and then after a few weeks start power walking and then progress to jogging. I&#x27;m sure you&#x27;ll be okay. Remember to eat right and do a little exercise each day.</p><p>I&#x27;m okay. Since you left I got a summer job at a beach cafe. I work twice a week and I&#x27;m really enjoying it plus I earn a bit of money.</p><p>When can you come again?</p><p>Lots of love, Zara</p>", "questions": [{"id": "q1-1", "n": 1, "prompt": "What prevented the person from attending Miranda's party?", "answers": ["Family obligation"], "choices": ["Personal preference", "Family obligation", "Work commitment", "Health issue"], "note": "Zara stayed home to look after her little brother because her mum was unwell."}, {"id": "q1-2", "n": 2, "prompt": "The author's advice primarily pertains to which aspect of personal health?", "answers": ["Weight loss"], "choices": ["Mental well-being", "Skin care", "Weight loss", "Hair maintenance"], "note": "Zara says weight loss should be gradual."}, {"id": "q1-3", "n": 3, "prompt": "What does the letter writer promise regarding future parties?", "answers": ["Being present"], "choices": ["Being present", "Coming late", "Not attending", "Unsure"], "note": "Zara promises, “I’ll be there!”"}, {"id": "q1-4", "n": 4, "prompt": "What suggestion does the letter writer give for gradual weight loss?", "answers": ["Walking and exercise"], "choices": ["Eating heavy meals", "Eating late at night", "Walking and exercise", "Quick dieting"], "note": "Zara suggests gentle exercise such as walking."}, {"id": "q1-5", "n": 5, "prompt": "Which of these activities does the letter writer suggest doing after a few weeks of gentle walking?", "answers": ["Power walking"], "choices": ["Jogging", "Power walking", "Weightlifting", "High-intensity training"], "note": "The letter suggests gentle walking first and power walking after a few weeks."}, {"id": "q1-6", "n": 6, "prompt": "What job did the letter writer secure for the summer?", "answers": ["Beach cafe"], "choices": ["Beach lifeguard", "Tour guide", "Ice cream vendor", "Beach cafe"], "note": "Zara got a summer job at a beach cafe."}, {"id": "q1-7", "n": 7, "prompt": "How often does the letter writer work at the beach cafe?", "answers": ["Two days a week"], "choices": ["Once a week", "Thrice a week", "Two days a week", "Every day"], "note": "“Twice a week” means two days a week."}, {"id": "q1-8", "n": 8, "prompt": "What does the letter writer advise about eating habits?", "answers": ["Eating right and light"], "choices": ["Eating right and light", "Skipping meals", "Eating late at night", "Consuming heavy meals"], "note": "Zara recommends lighter meals and avoiding late meals."}, {"id": "q1-9", "n": 9, "prompt": "What does the letter writer express about the summer job?", "answers": ["Earning money and enjoyment"], "choices": ["Dislike for the job", "Earning money and enjoyment", "Need for a different job", "Desire to quit"], "note": "Zara enjoys the job and earns some money."}, {"id": "q1-10", "n": 10, "prompt": "When does the letter writer inquire about Miranda's next visit?", "answers": ["At the end"], "choices": ["In the beginning", "In the middle", "At the end", "Nowhere"], "note": "The question appears just before Zara signs off."}]}, {"section": "Reading", "title": "Task 2 · Forest Cycling Club", "intro": "<p>Read both extracts and write short answers. Example: 0. Thursdays.</p><p>If you enjoy cycling in the countryside and you are over 12 years old, why not join Forest Cycling Club this summer? Weekly races start at 6 p.m. from Forest Hotel car park. Some races are longer than others but we usually cycle between 10 and 20 kilometres. Call 065548 for more information and to find out about costs.</p><p>Hello, John! Paul told me you want to join a cycling club. I&#x27;m a member of a really good one, We meet on Thursdays after school so you&#x27;ve got enough time to get there. We have cycling races each week. This week&#x27;s race is 12 kilometres so it&#x27;s not too far. Call me after 5 p.m, this evening on 077659 if you want to come with me. We can meet in the school playground at 5 .45 and cycle to the start together. It only takes 10 minutes to get there.</p><p>Alan</p>", "questions": [{"id": "q2-11", "n": 11, "prompt": "Meeting place for the race", "answers": ["Forest Hotel car park"], "choices": ["Forest Hotel entrance", "the school playground", "Forest Hotel car park", "Forest Cycling Club office"], "note": "Weekly races start from Forest Hotel car park."}, {"id": "q2-12", "n": 12, "prompt": "Alan’s phone number", "answers": ["077659"], "choices": ["077659", "065548", "077695", "065584"], "note": "Alan gives his own number in the message."}, {"id": "q2-13", "n": 13, "prompt": "Meet Alan at … p.m.", "answers": ["5:45 p.m."], "choices": ["5:15 p.m.", "5:30 p.m.", "6:00 p.m.", "5:45 p.m."], "note": "Alan suggests meeting at 5.45 p.m."}, {"id": "q2-14", "n": 14, "prompt": "Name of the club", "answers": ["Forest Cycling Club"], "choices": ["Forest Hotel Club", "Forest Cycling Club", "Forest Running Club", "Forest School Cycling Club"], "note": "The name appears in the cycling advertisement."}, {"id": "q2-15", "n": 15, "prompt": "How long is the race this week?", "answers": ["12 kilometres"], "choices": ["10 kilometres", "12 kilometres", "15 kilometres", "20 kilometres"], "note": "Alan says this week’s race is 12 kilometres."}, {"id": "q2-16", "n": 16, "prompt": "When should John call Alan?", "answers": ["after 5 p.m."], "choices": ["after 4 p.m.", "before 5 p.m.", "after 5 p.m.", "after 6 p.m."], "note": "Alan asks John to call after 5 p.m."}, {"id": "q2-17", "n": 17, "prompt": "Club phone number", "answers": ["065548"], "choices": ["065548", "077659", "065584", "077695"], "note": "The advertisement gives 065548 as the club number."}, {"id": "q2-18", "n": 18, "prompt": "Races begin at … p.m.", "answers": ["6 p.m."], "choices": ["4 p.m.", "5 p.m.", "5:45 p.m.", "6 p.m."], "note": "The advertisement says weekly races start at 6 p.m."}, {"id": "q2-19", "n": 19, "prompt": "Where should John meet Alan?", "answers": ["in the school playground"], "choices": ["at Forest Hotel", "at the race start", "in the school playground", "at the bus stop"], "note": "Alan suggests meeting in the school playground."}, {"id": "q2-20", "n": 20, "prompt": "You can join the club if you are older than …", "answers": ["over 12 years old"], "choices": ["over 12 years old", "over 11 years old", "over 13 years old", "over 17 years old"], "note": "The advertisement says the club is for people over 12."}]}, {"section": "Use of English", "title": "Task 1 · Dinosaur footprints", "intro": "<p>Choose the correct word or phrase for each gap.</p><p>Dinosaur footprints are 1… throughout the world in special types of rock. Here’s how it happens. If a dinosaur walks along a river 2… made of sand with a good amount of clay mixed in, it 3… deep, clear trackways. Then the sun bakes them 4… . The footprints are then gently buried by blown sands, again and again. 5… time the footprint layers harden and became rock deep within 6… Earth. Much later, through movements of the Earth’s crust, the layers of rock containing the footprints are pushed back to the surface. Erosion weathers away the rock to 7…the dinosaur tracks.</p><p>Trackways tell you all sorts of things about dinosaurs that bones 8…. The distance between footprints can show how fast an animal is walking or running.</p><p>Here’s a simple experiment to show you what I mean. Next time you are down at the beach, walk along 9…in firm, damp sand to leave a clean set of footprints. Then go back and jog along 10… them. Finally, sprint 11… you can to leave a third trackway. Now look at how far apart each footprint 12… . Not only do your footprints get further apart as you run faster, but your prints get shallower. Only the front part of your foot 13… the ground when you are running at full speed.</p>", "questions": [{"id": "q3-1", "n": 1, "prompt": "Choose the answer for gap 1.", "answers": ["found"], "choices": ["found", "find", "founded", "finds"], "note": "Use the past participle in “are found”."}, {"id": "q3-2", "n": 2, "prompt": "Choose the answer for gap 2.", "answers": ["bank"], "choices": ["shore", "bank", "slides", "band"], "note": "A river bank is the land alongside a river."}, {"id": "q3-3", "n": 3, "prompt": "Choose the answer for gap 3.", "answers": ["will leave"], "choices": ["leave", "will leave", "left", "would leave"], "note": "Use “will leave” for the result in this first conditional."}, {"id": "q3-4", "n": 4, "prompt": "Choose the answer for gap 4.", "answers": ["hard"], "choices": ["hard", "harded", "the hardest", "harding"], "note": "“Bakes them hard” describes the result."}, {"id": "q3-5", "n": 5, "prompt": "Choose the answer for gap 5.", "answers": ["through"], "choices": ["through", "though", "whilst", "thoroughly"], "note": "“Through time” means as time passes."}, {"id": "q3-6", "n": 6, "prompt": "Choose the answer for gap 6.", "answers": ["the"], "choices": ["a", "an", "-", "the"], "note": "Use “the” before Earth here."}, {"id": "q3-7", "n": 7, "prompt": "Choose the answer for gap 7.", "answers": ["expose"], "choices": ["expire", "explore", "exposition", "expose"], "note": "“Expose” means uncover or reveal."}, {"id": "q3-8", "n": 8, "prompt": "Choose the answer for gap 8.", "answers": ["cannot"], "choices": ["cannot", "can", "could", "candid"], "note": "The sentence contrasts what trackways can tell us with what bones cannot."}, {"id": "q3-9", "n": 9, "prompt": "Choose the answer for gap 9.", "answers": ["slowly"], "choices": ["slow", "slowly", "slower", "sloun"], "note": "The adverb “slowly” describes how you walk."}, {"id": "q3-10", "n": 10, "prompt": "Choose the answer for gap 10.", "answers": ["beside"], "choices": ["beside", "besides", "be side", "side"], "note": "“Beside” means next to."}, {"id": "q3-11", "n": 11, "prompt": "Choose the answer for gap 11.", "answers": ["as fast as"], "choices": ["as fast as", "fast", "speed", "pace"], "note": "Use “as fast as” to compare speed with what you can manage."}, {"id": "q3-12", "n": 12, "prompt": "Choose the answer for gap 12.", "answers": ["is"], "choices": ["are", "is", "was", "to be"], "note": "“Each footprint” is singular, so use “is”."}, {"id": "q3-13", "n": 13, "prompt": "Choose the answer for gap 13.", "answers": ["touches"], "choices": ["brings", "pimps", "caress", "touches"], "note": "The singular subject “the front part” takes “touches”."}]}, {"section": "Use of English", "title": "Task 2 · Word formation", "intro": "<p>Complete the gaps with the correct forms of the words in capitals.</p><p>Thank you for all your ideas for great holidays for 14… (TEENAGE). Here&#x27;s one that sounds great fun. It&#x27;s a summer camp in Ireland. This is for young people who enjoy 15… (WALK) and cycling. You&#x27;ll have lessons at the camp so it’s not a problem if you are a 16…(BEGIN). This holiday is for 11-17 year- olds, so sorry to any listeners who are 18 or over because you&#x27;re too old!</p><p>This holiday is at the end of the school summer break and starts on the 17… (TWENTY) of August. You can stay at the camp for 7 or 14 days. The camp is at a 18… (BEAUTY) place called Crystal Lake. And Crystal is 19… (SPELL) C-R-Y-S-T-A-l. That&#x27;s in the south-east of Ireland. Teenagers can be collected from three 20… (DIFFER) cities in Ireland and are taken to the camp on a special bus. For more information and to book a place, I’ve got a phone number here. Call 2126 double 9.</p>", "questions": [{"id": "q4-14", "n": 14, "prompt": "Complete gap 14 with the correct form of TEENAGE.", "answers": ["teenagers"], "choices": ["teenage", "teenager", "teenagers", "teenaged"], "note": "Use the plural noun for the people the holidays are for."}, {"id": "q4-15", "n": 15, "prompt": "Complete gap 15 with the correct form of WALK.", "answers": ["walking"], "choices": ["walked", "walking", "walk", "to walk"], "note": "Use the -ing form after “enjoy”."}, {"id": "q4-16", "n": 16, "prompt": "Complete gap 16 with the correct form of BEGIN.", "answers": ["beginner"], "choices": ["beginning", "beginners", "begin", "beginner"], "note": "Use the singular noun for someone new to an activity."}, {"id": "q4-17", "n": 17, "prompt": "Complete gap 17 with the correct form of TWENTY.", "answers": ["twentieth"], "choices": ["twentieth", "twenty", "twenties", "twenty-first"], "note": "Use the ordinal number for a date."}, {"id": "q4-18", "n": 18, "prompt": "Complete gap 18 with the correct form of BEAUTY.", "answers": ["beautiful"], "choices": ["beauty", "beautiful", "beautifully", "beautify"], "note": "Use an adjective before “place”."}, {"id": "q4-19", "n": 19, "prompt": "Complete gap 19 with the correct form of SPELL.", "answers": ["spelt"], "choices": ["spell", "spelling", "spelt", "spells"], "note": "Use a past participle after “is”. “Spelled” is also used in English."}, {"id": "q4-20", "n": 20, "prompt": "Complete gap 20 with the correct form of DIFFER.", "answers": ["different"], "choices": ["different", "difference", "differently", "differ"], "note": "Use the adjective “different” before “cities”."}]}];
+const sections = ['Reading','Use of English','Writing'];
+const questions = groups.flatMap(group => group.questions);
+const sectionQuestions = () => groups.filter(group => group.section === current).flatMap(group => group.questions);
+const writing = [["A · A Funny Story", "Share a short, funny story from your life. Write about something that made you laugh and why it was amusing. Use simple sentences and try to make your reader smile."], ["B · My Dream Job", "Write a paragraph about your dream job. Explain what job you would like to have in the future and why it interests you. Keep your sentences short and to the point."], ["C · My Favorite Season", "Describe your favorite season in a few sentences. Write about the weather, activities, and things you like to do during that time. Use basic vocabulary and try to express your feelings."], ["D · Letter to Grandma", "Write a short letter to your grandma, telling her about your week. Include what you learned, something fun you did, and ask her how she is doing. Use simple words and sentences."], ["E · My Weekend Plans", "Share your plans for the upcoming weekend. Write about what you want to do, who you want to spend time with, and why it will be enjoyable. Use simple language and keep your sentences brief."]];
+const answers = new Map();
+let checked = new Map();
+let retry = null;
+let retryResult = null;
+let current = sections[0];
+let topic = 0;
+let draft = '';
+let position = 0;
+let updateStep = null;
+const storageKey = 'english-olympiad-grade9-district-2023-2024';
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  if (Array.isArray(saved.answers)) for (const [id,value] of saved.answers) answers.set(id,value);
+  if (typeof saved.draft === 'string') draft = saved.draft;
+  if (writing[saved.topic]) topic = saved.topic;
+} catch {
+  // Some browsers restrict storage for standalone files.
+}
+function saveProgress() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify({answers:[...answers],draft,topic}));
+  } catch {
+    // The current session remains usable when storage is unavailable.
+  }
+}
+const byId = id => document.getElementById(id);
+const el = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+const normalize = value => (value || '').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g,' ').replace(/p\s*\.\s*m\.?$/,'pm').replace(/(\d)\s*([.:])\s*(\d)/g,'$1$2$3').replace(/[.!?]$/,'').trim();
+const correct = (question, value) => question.answers.some(answer => normalize(answer) === normalize(value));
+for (const q of questions) {
+  if (!answers.has(q.id) || !q.choices.length) continue;
+  const value = answers.get(q.id);
+  const choice = q.choices.find(option => normalize(option) === normalize(value));
+  if (choice || correct(q,value)) answers.set(q.id,choice || q.answers[0]);
+  else answers.delete(q.id);
+}
+const misses = () => sectionQuestions().filter(q => checked.has(q.id) && !checked.get(q.id).ok);
+function progress() {
+  const source = retry ?? answers;
+  const items = retry ? misses() : sectionQuestions();
+  byId('progress').textContent = 'Жауап берілді: ' + items.filter(q => normalize(source.get(q.id))).length + ' / ' + items.length;
+}
+function feedback(question, result) {
+  const box = el('div', undefined, 'feedback ' + (result.ok ? 'good' : 'bad'));
+  const label = result.ok ? '✓ Дұрыс' : normalize(result.value) ? '✗ Қате' : '○ Жауап берілмеді';
+  box.append(el('strong', label));
+  if (normalize(result.value)) {
+    box.append(el('div', 'Сенің жауабың: ' + (result.value?.trim() || '—')));
+    box.append(el('div', 'Дұрыс жауап: ' + (question.choices.find(choice => correct(question,choice)) || question.answers[0])));
+  }
+  if (normalize(result.value) && question.note) box.append(el('div', question.note));
+  return box;
+}
+function questionCard(question, group) {
+  const box = el('fieldset', undefined, 'question');
+  const prompt = el('p', undefined, 'prompt');
+  prompt.id = 'prompt-' + question.id;
+  prompt.append(el('span', question.n + '.', 'number'), question.prompt);
+  box.setAttribute('aria-labelledby', prompt.id);
+  box.append(prompt);
+  const source = retry ?? answers;
+  const readValue = () => source.get(question.id) || '';
+  const writeValue = value => {
+    source.set(question.id,value);
+    if (!retry) saveProgress();
+    box.querySelector('.feedback')?.remove();
+    progress();
+  };
+  if (question.choices.length) {
+    const options = el('div', undefined, 'choices');
+    question.choices.forEach((choice, i) => {
+      const label = el('label', undefined, 'choice');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = question.id;
+      input.value = choice;
+      input.checked = readValue() === choice;
+      input.addEventListener('change', () => writeValue(choice));
+      const prefix = 'ABCD'[i] + '. ';
+      label.append(input, el('span', prefix + choice));
+      options.append(label);
+    });
+    box.append(options);
+  } else {
+    const input = el('input');
+    input.type = 'text';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.placeholder = 'Жауабыңды жаз';
+    input.setAttribute('aria-labelledby', prompt.id);
+    input.value = readValue();
+    input.addEventListener('input', () => writeValue(input.value));
+    box.append(input);
+  }
+  const result = (retry ? retryResult : checked)?.get(question.id);
+  if (result && (result.value || '') === readValue()) box.append(feedback(question, result));
+  return box;
+}
+function writingPanel() {
+  const panel = el('div', undefined, 'panel');
+  panel.append(el('h2','Writing'), el('p','Choose ONE question (A–E). Write 120–150 words in full sentences and organise your ideas in paragraphs.'));
+  panel.append(el('p','Writing · 40 балл. Мұғалім мазмұнды, құрылымды, сөз қолданысын және грамматиканы бағалайды.','muted'));
+  const select = el('select');
+  select.setAttribute('aria-label','Writing тақырыбы');
+  writing.forEach(([title],i) => { const option = el('option',title); option.value=i; select.append(option); });
+  select.value = topic;
+  const prompt = el('p', writing[topic][1], 'writing-prompt');
+  select.addEventListener('change', () => { topic = Number(select.value); prompt.textContent = writing[topic][1]; saveProgress(); });
+  const area = el('textarea');
+  area.placeholder = 'Write your answer here…';
+  area.setAttribute('aria-label','Writing жауабы');
+  area.value = draft;
+  const count = el('p',undefined,'muted');
+  const updateCount = () => { count.textContent = 'Сөз саны: ' + (draft.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || []).length + ' / 120–150'; };
+  area.addEventListener('input', () => { draft = area.value; updateCount(); saveProgress(); });
+  updateCount();
+  const review = el('button','Жазылымды тексеру','primary');
+  const checklist = el('div',undefined,'feedback');
+  checklist.hidden = true;
+  checklist.setAttribute('aria-live','polite');
+  review.onclick = () => {
+    const words = (draft.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || []).length;
+    checklist.hidden = false;
+    checklist.className = 'feedback ' + (words >= 120 && words <= 150 ? 'good' : 'bad');
+    checklist.replaceChildren(
+      el('strong', words >= 120 && words <= 150 ? '✓ Сөз саны талапқа сай.' : '✗ Сөз санын 120–150 аралығына келтір.'),
+      el('div','Қатемен жұмыс үшін мәтінді осы өлшемдермен тексер.'),
+      ...['Тапсырманы толық орындау','Ойдың байланысы мен құрылымы','Сөздік қор','Грамматика және сауаттылық'].map(item => el('div', item + ' · 10 балл'))
+    );
+  };
+  panel.append(select,prompt,area,count,review,checklist);
+  return panel;
+}
+function render() {
+  const nav = byId('nav');
+  nav.replaceChildren();
+  sections.forEach(section => {
+    const button = el('button',section);
+    button.setAttribute('aria-pressed', String(!retry && current === section));
+    button.onclick = () => {
+      if (retry) closeReview();
+      current=section;
+      position=0;
+      render();
+      showResults();
+    };
+    nav.append(button);
+  });
+  const content = byId('content');
+  content.replaceChildren();
+  content.append(el('h2', retry ? 'Қатемен жұмыс' : current));
+  if (retry) content.append(el('p','Қате және бос қалған сұрақтарға қайта жауап бер. Алғашқы тест нәтижесі сақталады.'));
+  if (!retry && current === 'Writing') content.append(writingPanel());
+  const shown = retry ? misses() : groups.filter(group => group.section === current).flatMap(group => group.questions);
+  position = Math.min(position,Math.max(0,shown.length - 1));
+  const stepStatus = el('p',undefined,'step-status');
+  stepStatus.setAttribute('aria-live','polite');
+  const meter = el('progress',undefined,'step-meter');
+  meter.setAttribute('aria-label','Сұрақтар бойынша ілгерілеу');
+  meter.max = shown.length || 1;
+  if (shown.length) content.append(stepStatus,meter);
+  const cards = [];
+  const reviewIds = retry ? new Set(misses().map(q => q.id)) : null;
+  for (const group of groups) {
+    const items = retry ? group.questions.filter(q => reviewIds.has(q.id)) : group.section === current ? group.questions : [];
+    if (!items.length) continue;
+    const card = el('article',undefined,'group');
+    card.append(el('h3', (retry ? group.section + ' · ' : '') + group.title));
+    const passage = el('div',undefined,'passage');
+    passage.innerHTML = group.intro;
+    if (group.intro.length > 550) {
+      const passageDetails = el('details',undefined,'reading-passage');
+      passageDetails.open = !window.matchMedia('(max-width:640px)').matches;
+      passageDetails.append(el('summary','Мәтінді ашу / жабу'),passage);
+      card.append(passageDetails);
+    } else {
+      card.append(passage);
+    }
+    const fields = items.map(q => ({id:q.id,field:questionCard(q,group)}));
+    for (const {field} of fields) card.append(field);
+    cards.push({card,fields});
+    content.append(card);
+  }
+  const controls = el('div',undefined,'step-controls');
+  const prev = el('button','← Алдыңғы');
+  const next = el('button','Келесі →','primary');
+  controls.append(prev,next);
+  const move = delta => {
+    position += delta;
+    updateStep();
+    stepStatus.scrollIntoView({block:'start'});
+  };
+  prev.onclick = () => move(-1);
+  next.onclick = () => position === shown.length - 1 ? byId('check').click() : move(1);
+  updateStep = () => {
+    if (!shown.length) return;
+    const active = shown[position].id;
+    for (const {card,fields} of cards) {
+      card.hidden = !fields.some(({id}) => id === active);
+      for (const {id,field} of fields) field.hidden = id !== active;
+    }
+    stepStatus.textContent = 'Сұрақ ' + (position + 1) + ' / ' + shown.length;
+    meter.value = position + 1;
+    prev.disabled = position === 0;
+    next.textContent = position < shown.length - 1 ? 'Келесі →' : retry ? 'Қайта тексеру' : 'Бөлімді аяқтау';
+  };
+  if (shown.length) content.append(controls);
+  updateStep();
+  byId('check').closest('.panel').hidden = !shown.length;
+  byId('review').hidden = !!retry || !checked.size || !misses().length;
+  byId('back').hidden = !retry;
+  byId('check').textContent = retry ? 'Қайта тексеру' : 'Бөлімді тексеру';
+  progress();
+}
+function score(source, items) {
+  return new Map(items.map(q => [q.id, {value:source.get(q.id),ok:correct(q,source.get(q.id))}]));
+}
+function showResults() {
+  const box = byId('results');
+  const items = retry ? misses() : sectionQuestions();
+  const result = retry ? retryResult : checked;
+  box.replaceChildren();
+  box.hidden = !items.length || !items.every(q => result?.has(q.id));
+  if (box.hidden) return;
+  const right = items.filter(q => result.get(q.id).ok).length;
+  box.append(el('div',(retry ? 'Қайта орындау' : current) + ' · ' + right + ' / ' + items.length + ' балл','score'));
+  if (!retry && misses().length) {
+    const button = el('button','Қатемен жұмыс','primary');
+    button.onclick = openReview;
+    box.append(button);
+  }
+  const details = el('details');
+  details.open = true;
+  details.append(el('summary','Жауаптарды көру'));
+  for (const q of items) {
+    const row = el('div',undefined,'question');
+    row.append(el('strong',q.n + '. ' + q.prompt),feedback(q,result.get(q.id)));
+    details.append(row);
+  }
+  box.append(details);
+}
+
+function openReview() {
+  retry = new Map();
+  position = 0;
+  retryResult = null;
+  render();
+  showResults();
+  byId('content').scrollIntoView();
+}
+function closeReview() {
+  retry = null;
+  position = 0;
+  retryResult = null;
+  showResults();
+}
+byId('check').onclick = () => {
+  if (retry) retryResult = score(retry,misses());
+  else {
+    for (const [id,result] of score(answers,sectionQuestions())) checked.set(id,result);
+  }
+  render();
+  showResults();
+  byId('results').scrollIntoView();
+};
+byId('review').onclick = openReview;
+byId('back').onclick = () => { closeReview(); render(); };
+render();
+</script>
+</body>
+</html>
