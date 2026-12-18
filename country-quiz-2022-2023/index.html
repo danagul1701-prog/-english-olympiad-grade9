@@ -12,16 +12,24 @@ header p{margin:0;color:#bbe0ea}h1{font-size:clamp(2rem,7vw,3.2rem);line-height:
 #scorebar{position:sticky;top:0;z-index:2;background:#edf4f7;padding:8px 0 12px}
 #score{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap}progress{display:block;width:100%;height:10px;accent-color:#176786;margin-top:7px}
 .options{display:grid;gap:8px}button{font:inherit;font-weight:640;min-height:45px;padding:9px 12px;border:1px solid #bdcdda;border-radius:9px;color:#172a3b;background:#fff;text-align:left;cursor:pointer}button:focus-visible{outline:3px solid #21799e;outline-offset:2px}button:disabled{cursor:default;opacity:1}
-.good{color:#126142;background:#edf9f1;border-color:#7eb39b}.bad{color:#982c39;background:#fff0f1;border-color:#d99aa3}.feedback{font-weight:750;margin:9px 0 0}.feedback:empty{display:none}.feedback.good,.feedback.bad{background:transparent}.primary{color:#fff;background:#176786;border-color:#176786}.muted{color:#435b70}
+.good{color:#126142;background:#edf9f1;border-color:#7eb39b}.bad{color:#982c39;background:#fff0f1;border-color:#d99aa3}.feedback{font-weight:750;margin:9px 0 0}.feedback:empty{display:none}.feedback.good,.feedback.bad{background:transparent}.group-title{margin:22px 0 10px}.primary{color:#fff;background:#176786;border-color:#176786}.muted{color:#435b70}
 </style>
 </head>
 <body>
-<header><div class="wrap"><p>Ағылшын тілі · 9-сынып</p><h1>Елтану тесті</h1><p>Республикалық олимпиаданың облыстық кезеңі · 2022–2023 · І тур</p></div></header>
+<header><div class="wrap"><p>Ағылшын тілі · 9-сынып</p><h1>Елтану тесті</h1><p>Облыстық олимпиадаға дайындық · 25 сұрақ</p></div></header>
 <main class="wrap">
-<p class="muted">Әр сұраққа бір жауап таңда. Әр дұрыс жауапқа 1 балл беріледі.</p>
-<div id="scorebar"><div id="score" role="status"></div><progress max="5" value="0" aria-label="Жауап берілген сұрақ саны"></progress></div>
+<p class="muted">Әр сұраққа бір жауап таңда. Әр дұрыс жауапқа 1 балл беріледі. 1–5 — олимпиаданың түпнұсқа сұрақтары. 6–25 — өткен жылдардағы олимпиада мәтіндері бойынша құрастырылған тапсырмалар.</p>
+<div id="scorebar"><div id="score" role="status"></div><progress max="25" value="0" aria-label="Жауап берілген сұрақ саны"></progress></div>
 <div id="quiz"></div>
 <section id="review" aria-labelledby="review-title" hidden></section>
+<details class="card"><summary>Тапсырмалардың дереккөздері</summary>
+<ul>
+<li><a href="https://daryn.kz/ro/2022-2023/oblast/en9.pdf">2022–2023 · «Дарын» · Country Quiz және Reading</a></li>
+<li><a href="https://olympiads.bc-pf.org/english/oblast/2017/9">2016–2017 · Norwich және The Rockies</a></li>
+<li><a href="https://olympiads.bc-pf.org/english/oblast/2020/9">2019–2020 · The Scotland Trip</a></li>
+<li><a href="https://olympiads.bc-pf.org/english/oblast/2022/9">2021–2022 · Reading аталған Reading мәтіні</a></li>
+<li>Пайдаланушы ұсынған «Ағылшын тілі 9 сынып І тур» · Frank Lloyd Wright.</li>
+</ul></details>
 </main>
 <script>
 const questions = [
@@ -29,7 +37,27 @@ const questions = [
   ['On the Welsh flag, we can see …', ['three crosses.','a lion.','a dragon.','a daffodil.'], 2],
   ['What monument is in the centre of Trafalgar Square?', ['The Statue of Eros','Nelson’s Column','The Monument to Queen Victoria','Peter Pan Statue'], 1],
   ['Who were King Arthur’s companions?', ['Merry men','Common warriors','Legendary heroes','The Knights of the Round Table'], 3],
-  ['Thanksgiving Day is celebrated in …', ['November.','August.','February.','December.'], 0]
+  ['Thanksgiving Day is celebrated in …', ['November.','August.','February.','December.'], 0],
+  ["Which part of England is Norwich in?", ["The West Midlands", "East Anglia", "Cornwall", "Yorkshire"], 1],
+  ["Which river runs through the city where the Norwich settlement began?", ["The Thames", "The Severn", "The Trent", "The Wensum"], 3],
+  ["Which historical event took place in England in 1066?", ["The Norman invasion", "The Great Fire of London", "The founding of the University of East Anglia", "The signing of the Royal Charter of Norwich"], 0],
+  ["Which document gave Norwich the right to call itself a city and govern independently, according to the passage?", ["A trade licence", "A peace treaty", "A Royal Charter", "A university charter"], 2],
+  ["What are the traditional colours of the Norwich football team described in the passage?", ["Red and white", "Yellow and green", "Blue and white", "Black and gold"], 1],
+  ["What nickname is given to the Norwich football team in the passage?", ["The Foxes", "The Magpies", "The Eagles", "The Canaries"], 3],
+  ["On which continent are the Rocky Mountains described in the 2017 material?", ["North America", "South America", "Europe", "Asia"], 0],
+  ["Which Canadian city is the starting point for the train journey described in the Rockies passage?", ["Toronto", "Ottawa", "Vancouver", "Montréal"], 2],
+  ["The 2020 olympiad reading passage describes a camping trip in which part of the United Kingdom?", ["England", "Scotland", "Wales", "Northern Ireland"], 1],
+  ["Which country does the 2022 olympiad passage associate with William Shakespeare?", ["Canada", "Ireland", "Australia", "England"], 3],
+  ["Which century does the 2022 olympiad passage associate with Shakespeare?", ["The sixteenth century", "The fourteenth century", "The eighteenth century", "The twentieth century"], 0],
+  ["In which U.S. state does the 2022–2023 reading passage place Tampa Beach?", ["California", "Texas", "Florida", "Maine"], 2],
+  ["Which of these surfing destinations from the passage is in Sri Lanka?", ["Pipeline", "Arugam Bay", "Bondi Beach", "Waikiki"], 1],
+  ["Where is the surfing spot called Pipeline in the 2022–2023 olympiad passage?", ["Florida", "Cornwall", "Sri Lanka", "Hawaii"], 3],
+  ["Which locations in the reading passage are both mentioned as places where Maggie hopes to work?", ["Arugam Bay and Pipeline", "Tampa Beach and Waikiki", "Pipeline and Bondi Beach", "Arugam Bay and Miami Beach"], 0],
+  ["At which university did the American architect Frank Lloyd Wright study, according to the olympiad text?", ["Harvard University", "Columbia University", "The University of Wisconsin", "The University of Pennsylvania"], 2],
+  ["Which American city is linked to Wright’s early Prairie Period homes in the text?", ["Boston", "Chicago", "Philadelphia", "Detroit"], 1],
+  ["In which U.S. state is Frank Lloyd Wright’s Fallingwater?", ["Illinois", "Wisconsin", "Ohio", "Pennsylvania"], 3],
+  ["What natural feature is directly beneath part of Fallingwater?", ["A waterfall", "A lake", "A glacier", "A cave"], 0],
+  ["Which architectural approach does Fallingwater illustrate?", ["Gothic Revival", "Neoclassicism", "Organic architecture", "Art Deco"], 2]
 ];
 const letters='ABCD';
 const quiz=document.querySelector('#quiz');
@@ -77,13 +105,13 @@ function makeQuestion(index,retry=false){
 function update(){
   const done=answers.filter(a=>a!==null).length;
   const points=answers.filter((a,i)=>a===questions[i][2]).length;
-  score.replaceChildren(element('strong',points+' / 5 балл'),element('span',done+' / 5 жауап','muted'));
+  score.replaceChildren(element('strong',points+' / '+questions.length+' балл'),element('span',done+' / '+questions.length+' жауап','muted'));
   progress.value=done;
   if(done!==questions.length)return;
   review.hidden=false;
   const heading=element('h2','Қатемен жұмыс');
   heading.id='review-title';
-  const result=element('p',points===5?'Барлық жауап дұрыс. Нәтиже 5 / 5 балл.':'Алғашқы нәтиже '+points+' / 5 балл. Қате кеткен сұрақтарды қайта орында.');
+  const result=element('p',points===questions.length?'Барлық жауап дұрыс. Нәтиже '+points+' / '+questions.length+' балл.':'Алғашқы нәтиже '+points+' / '+questions.length+' балл. Қате кеткен сұрақтарды қайта орында.');
   review.append(heading,result);
   questions.forEach((q,i)=>{if(answers[i]!==q[2])review.append(makeQuestion(i,true));});
   review.append(button('Тестті қайта бастау',()=>{
@@ -96,7 +124,18 @@ function start(){
   answers=Array(questions.length).fill(null);
   review.replaceChildren();
   review.hidden=true;
-  quiz.replaceChildren(...questions.map((_,i)=>makeQuestion(i)));
+  const groups = [
+    [0,5,'2022–2023 · Country Quiz'],
+    [5,13,'2016–2017 · Norwich және Rocky Mountains'],
+    [13,14,'2019–2020 · Reading'],
+    [14,16,'2021–2022 · Reading'],
+    [16,20,'2022–2023 · Reading'],
+    [20,25,'Облыстық кезең материалы · Frank Lloyd Wright']
+  ];
+  quiz.replaceChildren(...groups.flatMap(([start,end,title])=>[
+    element('h2',title,'group-title'),
+    ...questions.slice(start,end).map((_,i)=>makeQuestion(start+i))
+  ]));
   update();
 }
 start();
