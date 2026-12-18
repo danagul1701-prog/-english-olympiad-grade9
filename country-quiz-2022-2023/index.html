@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Елтану тесті · 9-сынып</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#172a3b;background:#edf4f7}
+*{box-sizing:border-box}body{margin:0}header{background:#132e46;color:#fff;padding:28px 18px 30px}main{padding:16px 14px 48px}.wrap{max-width:710px;margin:auto}
+header p{margin:0;color:#bbe0ea}h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.12;margin:7px 0 10px}h2{font-size:1.13rem;line-height:1.4;margin:0 0 12px}p{margin:0 0 12px}
+.card{background:#fff;border:1px solid #cfdae4;border-radius:15px;padding:clamp(15px,4vw,24px);margin-bottom:12px}
+#scorebar{position:sticky;top:0;z-index:2;background:#edf4f7;padding:8px 0 12px}
+#score{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap}progress{display:block;width:100%;height:10px;accent-color:#176786;margin-top:7px}
+.options{display:grid;gap:8px}button{font:inherit;font-weight:640;min-height:45px;padding:9px 12px;border:1px solid #bdcdda;border-radius:9px;color:#172a3b;background:#fff;text-align:left;cursor:pointer}button:focus-visible{outline:3px solid #21799e;outline-offset:2px}button:disabled{cursor:default;opacity:1}
+.good{color:#126142;background:#edf9f1;border-color:#7eb39b}.bad{color:#982c39;background:#fff0f1;border-color:#d99aa3}.feedback{font-weight:750;margin:9px 0 0}.feedback:empty{display:none}.feedback.good,.feedback.bad{background:transparent}.primary{color:#fff;background:#176786;border-color:#176786}.muted{color:#435b70}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>Ағылшын тілі · 9-сынып</p><h1>Елтану тесті</h1><p>Республикалық олимпиаданың облыстық кезеңі · 2022–2023 · І тур</p></div></header>
+<main class="wrap">
+<p class="muted">Әр сұраққа бір жауап таңда. Әр дұрыс жауапқа 1 балл беріледі.</p>
+<div id="scorebar"><div id="score" role="status"></div><progress max="5" value="0" aria-label="Жауап берілген сұрақ саны"></progress></div>
+<div id="quiz"></div>
+<section id="review" aria-labelledby="review-title" hidden></section>
+</main>
+<script>
+const questions = [
+  ['Which of the following is the royal residence?', ['Westminster Palace','Buckingham Palace','The Tower','Whitehall'], 1],
+  ['On the Welsh flag, we can see …', ['three crosses.','a lion.','a dragon.','a daffodil.'], 2],
+  ['What monument is in the centre of Trafalgar Square?', ['The Statue of Eros','Nelson’s Column','The Monument to Queen Victoria','Peter Pan Statue'], 1],
+  ['Who were King Arthur’s companions?', ['Merry men','Common warriors','Legendary heroes','The Knights of the Round Table'], 3],
+  ['Thanksgiving Day is celebrated in …', ['November.','August.','February.','December.'], 0]
+];
+const letters='ABCD';
+const quiz=document.querySelector('#quiz');
+const review=document.querySelector('#review');
+const score=document.querySelector('#score');
+const progress=document.querySelector('progress');
+let answers=Array(questions.length).fill(null);
+function element(tag,text='',cls=''){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=cls;
+  return el;
+}
+function button(text,fn,cls=''){
+  const el=element('button',text,cls);
+  el.type='button';
+  el.addEventListener('click',fn);
+  return el;
+}
+function makeQuestion(index,retry=false){
+  const [prompt,options,key]=questions[index];
+  const card=element('article','','card');
+  const title=element('h2',(index+1)+'. '+prompt);
+  title.lang='en';
+  const row=element('div','','options');
+  row.lang='en';
+  const feedback=element('p','','feedback');
+  feedback.setAttribute('role','status');
+  const buttons=options.map((option,i)=>button(letters[i]+') '+option,()=>{
+    const correct=i===key;
+    buttons.forEach(b=>b.classList.remove('good','bad'));
+    buttons[i].classList.add(correct?'good':'bad');
+    feedback.className='feedback '+(correct?'good':'bad');
+    feedback.textContent=correct?'✓ Дұрыс':'✗ Қате';
+    if(!retry||correct)buttons.forEach(b=>b.disabled=true);
+    if(retry&&!correct)feedback.textContent+=' · Дұрыс жауап — '+letters[key]+') '+options[key];
+    if(!retry){answers[index]=i;update();}
+  }));
+  row.append(...buttons);
+  card.append(title);
+  if(retry)card.append(element('p','Алғашқы жауап: '+letters[answers[index]]+') '+options[answers[index]],'muted'));
+  card.append(row,feedback);
+  return card;
+}
+function update(){
+  const done=answers.filter(a=>a!==null).length;
+  const points=answers.filter((a,i)=>a===questions[i][2]).length;
+  score.replaceChildren(element('strong',points+' / 5 балл'),element('span',done+' / 5 жауап','muted'));
+  progress.value=done;
+  if(done!==questions.length)return;
+  review.hidden=false;
+  const heading=element('h2','Қатемен жұмыс');
+  heading.id='review-title';
+  const result=element('p',points===5?'Барлық жауап дұрыс. Нәтиже 5 / 5 балл.':'Алғашқы нәтиже '+points+' / 5 балл. Қате кеткен сұрақтарды қайта орында.');
+  review.append(heading,result);
+  questions.forEach((q,i)=>{if(answers[i]!==q[2])review.append(makeQuestion(i,true));});
+  review.append(button('Тестті қайта бастау',()=>{
+    start();
+    window.scrollTo(0,0);
+    quiz.querySelector('button').focus();
+  },'primary'));
+}
+function start(){
+  answers=Array(questions.length).fill(null);
+  review.replaceChildren();
+  review.hidden=true;
+  quiz.replaceChildren(...questions.map((_,i)=>makeQuestion(i)));
+  update();
+}
+start();
+</script>
+</body>
+</html>
