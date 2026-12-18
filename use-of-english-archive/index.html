@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use of English · 9-сынып</title>
+<style>
+:root{color-scheme:light;--ink:#142638;--sub:#465b6e;--line:#cfdae4;--blue:#165d82;--paper:#fff;--green:#126245;--red:#a02c3a}
+*{box-sizing:border-box}body{margin:0;background:#edf3f7;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+header{background:#142f46;color:white;padding:44px 20px 39px}header p{margin:8px 0 0;color:#cfe6f0}h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.12;margin:.25em 0}.eyebrow{font-weight:700;color:#a5e6e1}
+.wrap{max-width:850px;margin:auto}main{padding:18px 16px 80px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+button,input,textarea,select{font:inherit}button,select{min-height:46px}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:9px 12px;font-weight:650;text-align:left}
+button:hover{border-color:var(--blue)}button:disabled{cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2683b6;outline-offset:3px}
+nav button{display:grid;align-content:center;gap:2px}nav button[aria-current="true"],.primary{background:var(--blue);color:#fff;border-color:var(--blue)}nav span{font-size:.9rem}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(15px,4vw,26px);margin-bottom:14px}h2,h3{line-height:1.25;margin:0 0 10px}p{margin:0 0 12px}p:last-child{margin-bottom:0}.muted{color:var(--sub)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}progress{width:100%;accent-color:var(--blue);height:12px}.q{padding:17px 0;border-top:1px solid var(--line)}.q:last-child{padding-bottom:0}.q:first-of-type{margin-top:18px}.options{display:grid;gap:8px}.option{width:100%}.option:disabled{opacity:1}.good{color:var(--green);background:#edfaf2;border-color:#72aa93}.bad{color:var(--red);background:#fff0f0;border-color:#d29ba3}.feedback{font-weight:650;margin:9px 0 0}.feedback:empty{display:none}.feedback.good,.feedback.bad{background:none}.field{display:flex;gap:8px;flex-wrap:wrap}.field input{flex:1;min-width:150px}.field input,textarea,select{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:10px}select,textarea{width:100%}textarea{min-height:240px;resize:vertical;margin:8px 0}.audio{display:flex;gap:8px;flex-wrap:wrap}details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;padding:8px 0}summary{cursor:pointer;font-weight:700;padding:7px 0}details p:first-of-type{margin-top:10px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.choice-number{font-weight:750;color:var(--blue)}
+@media(max-width:620px){nav{grid-template-columns:repeat(2,1fr)}header{padding-top:27px;padding-bottom:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">9-сынып · Ағылшын тілі</div><h1>Use of English</h1><p>Облыстық олимпиадаға дайындық · 80 тапсырма</p></div></header>
+<main class="wrap"><p class="muted">2019–2020 және 2021–2022 тапсырмалары сол жылғы бөлімдердің үлгісімен бейімделді. 2022–2023 жинағы және қосымша PDF жеке берілді. Қосымша PDF-тің оқу жылы көрсетілмеген.</p><p class="muted">2019 жылғы, 2020–2021, 2023–2024, 2024–2025 және 2025–2026 жинақтары бойынша 9-сыныптың облыстық Use of English нұсқасы расталмады.</p><p id="total" role="status"></p><nav id="nav" aria-label="Тест бөлімдері"></nav><div id="view"></div>
+<details class="card"><summary>Дереккөздер</summary><ul>
+<li><a href="https://olympiads.bc-pf.org/english/oblast/2020/9">2019–2020 · облыстық кезең, І тур</a></li>
+<li><a href="https://olympiads.bc-pf.org/english/oblast/2022/9">2021–2022 · облыстық кезең, І тур</a></li>
+<li><a href="https://daryn.kz/ro/2022-2023/oblast/en9.pdf">2022–2023 · «Дарын» тапсырмалары</a> және <a href="https://daryn.kz/ro/2022-2023/oblast/solen9.pdf">жауап кілті</a></li>
+<li>«Ағылшын тілі 9 сынып І тур» және «Olympiad_obl_9_english keys» PDF файлдары</li>
+</ul></details></main>
+<script>
+const sections = [{"name": "2019–2020", "minutes": 45, "groups": [{"title": "Key word transformations", "intro": "Keep the word in capitals. Complete the second sentence with two or three words.", "questions": [["Do you own these headphones? (YOURS) → Are ___?", ["these headphones yours", "those headphones yours"]], ["Thanks, but I don’t need lunch. I ate a moment ago. (ALREADY) → No lunch for me, thanks. I ___ eaten.", ["have already", "'ve already"]], ["I expect us to reach Leeds by six if traffic is light. (SHOULD) → We ___ Leeds by six if traffic is light.", ["should reach"]], ["While I am captain, I will choose our training schedule. (LONG) → ___ I am captain, I will choose our training schedule.", ["as long as"]], ["I am trying mango juice for the first time. (NEVER) → I ___ mango juice before.", ["have never tried", "'ve never tried"]], ["Switch on the blue button and the printer starts. (STARTS) → If you press the blue button, ___.", ["the printer starts", "it starts"]], ["Lina really likes classical music. (KEEN) → Lina is ___ classical music.", ["keen on", "very keen on", "really keen on"]], ["‘Don’t forget to send the form,’ Lee told me. (ME) → Lee reminded ___ the form.", ["me to send"]], ["How long have you owned that camera? (GET) → When ___ that camera?", ["did you get"]], ["The coach didn’t let us leave the pool. (TO) → We were not ___ the pool.", ["allowed to leave"]]]}, {"title": "Grammar and vocabulary", "intro": "Choose the best answer.", "questions": [["When did you realise that your backpack ___ missing?", ["B"], ["has gone", "had gone", "is going", "goes"]], ["I can’t ___ all the changes when the schedule is updated daily.", ["C"], ["look forward to", "get away with", "keep up with", "break through"]], ["A diagram is a useful ___ to understanding the instructions.", ["B"], ["aim", "aid", "supporter", "assistant"]], ["The students were ___ by the view from the top of the tower.", ["B"], ["surprising", "amazed", "accustomed", "accepted"]], ["With its powered mechanical parts, the fictional character is described as ___.", ["C"], ["biographic", "biotic", "bionic", "biological"]], ["The teacher always ___ the students ___ their own work.", ["A"], ["makes / check", "lets / checking", "gets / check", "makes / to check"]], ["“Sorry I missed the meeting. My bus broke down.” He ___.", ["B"], ["claimed missing it and blamed the driver", "apologised for missing it and explained what had happened", "admitted to break the bus and apologised", "insisted the meeting had not started"]], ["Their fastest runner was given the ___ “Rocket”.", ["C"], ["namesake", "signature", "nickname", "surname"]], ["You want to borrow your best friend’s charger. Which is the most natural informal request?", ["C"], ["Would you grant me permission to use the charger?", "Am I authorised to operate your charger?", "Can I use your charger?", "I hereby request your charger."]], ["The lift ___ on Tuesday and ___ since.", ["A"], ["stopped / hasn’t worked", "stops / didn’t work", "has stopped / wasn’t working", "was stopping / doesn’t work"]]]}]}, {"name": "2021–2022", "minutes": 30, "groups": [{"title": "Sentence transformations", "intro": "Complete each second sentence so it keeps the same meaning.", "questions": [["It’s too windy to go sailing. → It isn’t calm ___ to go sailing.", ["enough"]], ["The library contains three study rooms. → That library ___ three study rooms.", ["has"]], ["Keep your camera switched off during the show. → You aren’t ___ to keep your camera switched on during the show.", ["allowed", "permitted"]], ["Only members can book a room. → You can’t book a room ___ you’re a member.", ["unless"]], ["Ms Hall told the group they were going to visit the art gallery. → Ms Hall said to the group, ‘___ to visit the art gallery.’", ["we are going", "we're going"]], ["I became a doctor five years ago. → I ___ a doctor for five years.", ["have been", "'ve been"]], ["Admission cost them three euros. → They had to ___ three euros to enter.", ["pay"]], ["Each rehearsal lasts ninety minutes. → Each rehearsal ___ ninety minutes long.", ["is"]], ["‘Come to the station at nine,’ my aunt said to me. → My aunt told ___ to the station at nine.", ["me to come"]], ["‘Let’s take the train,’ said Ben. → Ben ___ that we take the train.", ["suggested", "proposed"]], ["That woman’s son won the race. → That is the woman ___ won the race.", ["whose son"]], ["I left because the film wasn’t funny. → I wouldn’t have left if the film ___ funny.", ["had been", "'d been"]], ["Who deleted the spreadsheet? → Who was responsible ___ the spreadsheet?", ["for deleting"]], ["What did you say to your coach? → Can you tell me ___ to your coach?", ["what you said", "what was said"]], ["People send thousands of parcels every day. → Thousands of parcels ___ every day.", ["are sent"]], ["It was a mistake to miss practice. → You should ___ to practice.", ["have gone"]], ["I only recognised him when he removed his hat. → I recognised him when he ___ off his hat.", ["took"]], ["I didn’t realise parking there was illegal. → I didn’t realise it was against ___ to park there.", ["the law"]], ["Alina plays chess well. → Alina is ___ playing chess.", ["good at", "skilled at", "skilled in"]], ["Plastic waste pollutes our rivers. → Our rivers ___ plastic waste.", ["are polluted by", "are polluted with"]]]}]}, {"name": "2022–2023", "minutes": 30, "groups": [{"title": "Country Quiz", "intro": "Choose the correct answer.", "questions": [["Which of the following is the royal residence?", ["B"], ["Westminster Palace", "Buckingham Palace", "The Tower", "Whitehall"]], ["On the Welsh flag, we can see …", ["C"], ["three crosses.", "a lion.", "a dragon.", "a daffodil."]], ["What monument is in the centre of Trafalgar Square?", ["B"], ["The Statue of Eros", "Nelson’s Column", "The Monument to Queen Victoria", "Peter Pan Statue"]], ["Who were King Arthur’s companions?", ["D"], ["Merry men", "Common warriors", "Legendary heroes", "The Knights of the Round Table"]], ["When is Thanksgiving Day celebrated in the United States?", ["A"], ["November.", "August.", "February.", "December."]]]}, {"title": "Multiple-choice cloze", "intro": "Read the passage and choose one answer for each gap.", "questions": [["She has always enjoyed (6) … pictures of people wearing different clothes.", ["B"], ["draw", "drawing", "to draw"]], ["She’s very interested (7) … fashion.", ["A"], ["in", "with", "by"]], ["Last week she (8) … a fashion contest and she won!", ["A"], ["entered", "come up", "start up"]], ["‘(9) … was really wonderful to win,’ says Symbat.", ["B"], ["There", "It", "I"]], ["I made a beautiful evening dress for my birthday party (10) … next month.", ["C"], ["the", "in", "—"]], ["My granny (11) … with it – and the judges loved it!", ["B"], ["helps me", "helped me", "help me"]], ["Now (12) … my school friends (13) … clothes for them. Choose the answer for (12).", ["A"], ["all", "every", "each"]], ["Now (12) … my school friends (13) … clothes for them. Choose the answer for (13).", ["C"], ["want to make", "want me make", "want me to make"]], ["(14) … I’m older I’d like to have a job making clothes for famous people.", ["B"], ["If", "When", "Until"]], ["That would be the (15) … job in the world!", ["C"], ["good", "better", "best"]]], "reference": ["Symbat is a 14-year-old student from Taraz and she loves making her own clothes. She has always enjoyed (6) … pictures of people wearing different clothes and she’s very interested (7) … fashion.", "Last week she (8) … a fashion contest and she won! ‘(9) … was really wonderful to win,’ says Symbat. ‘I made a beautiful evening dress for my birthday party (10) … next month. My granny (11) … with it – and the judges loved it! Now (12) … my school friends (13) … clothes for them. (14) … I’m older I’d like to have a job making clothes for famous people. That would be the (15) … job in the world!’"]}, {"title": "Verb forms", "intro": "Write the correct verb forms. If there are two gaps, separate the answers with a comma.", "questions": [["While Saule … (do) her homework yesterday evening, I was in the kitchen. I was cooking her favourite dish because I … (want) to surprise her.", ["was doing, wanted"]], ["Usually the ‘Use of English’ section … (design) to measure your ability to recognize language that is appropriate for standard written or spoken English.", ["is designed"]], ["I was feeling really nervous about having some medical tests … (do), but my mother assured me that I … (have) nothing to worry about. She promised to accompany me.", ["done, had"]], ["I work as a journalist for an international media company so I … (ask) to travel around the world and I … (meet) different people.", ["am asked, meet"]], ["Now I am not ready to present my project but by the end of next week, I … (finish) it.", ["will have finished", "'ll have finished"]]]}]}, {"name": "Қосымша PDF", "minutes": 30, "groups": [{"title": "Sentence transformations", "intro": "Complete the second sentence using the word given. Do not change that word. Write up to three words.", "questions": [["Niko really enjoys playing basketball. – ON - Niko is very … basketball.", ["keen on"]], ["Last year, Niko was shown how to play basketball by his older brother. – HIM - Niko's older brother … to play basketball last year.", ["showed him how", "taught him how"]], ["Niko joined a basketball team three years ago. – HAS - Niko … in a basketball team for 3 years.", ["has been"]], ["Niko practises at a stadium quite near his house. – FAR - Niko's house is … from the stadium where he practises.", ["not far", "not far away"]], ["Niko walks to the stadium in ten minutes. – TO - It takes Niko ten minutes … the stadium.", ["to walk to", "to get to"]], ["Niko's team won an important match last week against a strong opponent. – WIN - Last week, Niko's team had a big … a tough team.", ["win against"]]]}, {"title": "Word formation", "intro": "Use the word in capitals to form a word that fits the gap.", "questions": [["Colin McCorquodale has spent a lifetime as a … (TRAVEL)", ["traveler", "traveller"]], ["With the exception of three small and rather … states, he has visited every country in the world. (DANGER)", ["dangerous"]], ["What's more, from each … visited, he sent himself a postcard. (DESTINY)", ["destination"]], ["The result is an … collection of cards (ORDINARY)", ["extraordinary"]], ["that provides a … pictorial record of a fast-changing world. (FASCINATE)", ["fascinating"]], ["Colin’s first … was a printing company in Canada, (EMPLOY)", ["employer"]], ["and it was his … to visit clients across the USA and Latin America. (RESPONSIBLE)", ["responsibility"]], ["Next he joined a UK travel firm with the job of deciding how … various regions were (SUIT)", ["suitable"]], ["for the development of … . (TOUR)", ["tourism"]], ["Many of Colin’s cards … bear the name of the place and the date, (SIMPLE)", ["simply"]], ["but on others he has also noted down his first … of the place. (IMPRESS)", ["impressions", "impression"]]], "reference": ["Colin McCorquodale has spent a lifetime as a 7) …(TRAVEL). With the exception of three small and rather (8) …(DANGER) states, he has visited every country in the world. What's more, from each (9) … (DESTINY) visited, he sent himself a postcard. The result is an (10) … (ORDINARY) collection of cards that provides a (11) … (FASCINATE) pictorial record of a fast-changing world. Colin's first (12) … (EMPLOY) was a printing company in Canada, and it was his (13 ) … (RESPONSIBLE) to visit clients across the USA. and Latin America. Next he joined a UK travel firm with the job of deciding how (14) … (SUIT) various regions were for the development of (15) … (TOUR). Many of Colin's cards (16) … (SIMPLE) bear the name of the place and the date, but on others he has also noted down his first (17) … (IMPRESS) of the place."]}, {"title": "Spot the errors", "intro": "Choose three different sentences that contain an error. You may choose them in any order.", "questions": [], "multi": ["In the end, we found a taxi and arrived at the theater on time.", "May 6 was the day on which we got married.", "Matematics are my favourite subject", "I am not sure if she has some brothers.", "Today the train might arrive late because of the weather.", "During I was at home, a salesman called."]}]}];
+const storageKey = 'use-of-english-grade9-regional-v1';
+const empty = () => ({answers:{}, retries:{}});
+let state = empty();
+try { state = JSON.parse(localStorage.getItem(storageKey)) || state; } catch {}
+let active = 0;
+const nav = document.querySelector('#nav');
+const view = document.querySelector('#view');
+const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {} };
+const node = (tag, value='', className='') => {
+  const el = document.createElement(tag);
+  el.textContent = value;
+  el.className = className;
+  return el;
+};
+function button(label, action, cls='') {
+  const el = node('button',label,cls);
+  el.type = 'button';
+  el.addEventListener('click', action);
+  return el;
+}
+function card(title) {
+  const el = node('section','','card');
+  if (title) el.append(node('h3',title));
+  return el;
+}
+const letters = 'ABCDEFGH';
+const normalize = value => value.toLowerCase().trim().replace(/[.·]\s*m\.?$/,'m').replace(/\bu\.?s\.?a\.?\b/g,'usa').replace(/\bu\.s\.?$/,'us').replace(/[£\s]/g,' ').replace(/’/g,"'").replace(/\s*,\s*/g,', ').replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();
+const matches = (value, keys) => keys.some(key => normalize(key) === normalize(value));
+const live = (className='') => {
+  const el=node('p','',className);
+  el.setAttribute('role','status');
+  return el;
+};
+const sectionAnswers = s => Object.entries(state.answers).filter(([id]) => id.startsWith(s+'-')).map(([,answer])=>answer);
+const points = s => sectionAnswers(s).filter(answer=>answer.ok).length;
+function navigation() {
+  nav.replaceChildren();
+  document.querySelector('#total').textContent='Жалпы балл '+sections.reduce((sum,_,i)=>sum+points(i),0)+' / 80';
+  sections.forEach(({name},i)=>{
+    const tab=button(name,()=>open(i));
+    if(active===i) tab.setAttribute('aria-current','true');
+    tab.append(node('span', points(i)+' / 20 балл'));
+    nav.append(tab);
+  });
+}
+function open(index) {
+  active=index;
+  render();
+  window.scrollTo(0,0);
+}
+function references(group, review=false) {
+  const el=node('div');
+  if(group.reference){
+    const details=node('details');
+    details.open=!review;
+    details.append(node('summary','Тапсырма мәтіні'));
+    group.reference.forEach(p=>{const paragraph=node('p',p);paragraph.lang='en';details.append(paragraph);});
+    el.append(details);
+  }
+  return el;
+}
+function question(id, number, data, isReview, onAnswer) {
+  const [prompt,keys,options]=data;
+  const area=node('div','','q');
+  const answers=isReview?state.retries:state.answers;
+  const title=node('p',number+'. '+prompt);
+  title.lang='en';
+  area.append(title);
+  const feedback=live('feedback');
+  const controls=node('div','','options');
+  let buttons=[];
+  function paint() {
+    const given=answers[id];
+    if(!given)return;
+    feedback.className='feedback '+(given.ok?'good':'bad');
+    const showKey=isReview || given.ok;
+    const display=options ? keys[0]+') '+options[letters.indexOf(keys[0])] : keys[0];
+    feedback.textContent=(given.ok?'✓ Дұрыс':'✗ Қате')+(showKey&&!given.ok?' · Дұрыс жауап: '+display:'');
+    buttons.forEach((el,i)=>{
+      el.disabled=!isReview||given.ok;
+      el.classList.remove('good','bad');
+      if(letters[i]===given.value) el.classList.add(given.ok?'good':'bad');
+    });
+  }
+  function answer(value) {
+    if(!value.trim() || (answers[id] && (!isReview || answers[id].ok))) return;
+    answers[id]={value,ok:matches(value,keys)};
+    save();
+    paint();
+    onAnswer();
+  }
+  if(options){
+    buttons=options.map((option,i)=>button(letters[i]+') '+option,()=>answer(letters[i]),'option'));
+    controls.append(...buttons);
+    controls.lang='en';
+  } else {
+    const form=node('form','','field');
+    const input=node('input'); input.value=answers[id]?.value||'';input.required=true;input.autocomplete='off';
+    input.setAttribute('aria-label',number+'-сұрақтың жауабы');
+    const submit=node('button','Тексеру','primary');submit.type='submit';
+    const lock=()=>{const isLocked=answers[id]&&(!isReview||answers[id].ok);input.disabled=Boolean(isLocked);submit.disabled=Boolean(isLocked);};
+    form.addEventListener('submit',event=>{event.preventDefault();answer(input.value);lock();});
+    lock();
+    form.append(input,submit);
+    controls.append(form);
+  }
+  area.append(controls,feedback);
+  paint();
+  return area;
+}
+function multi(group, start, prefix, update) {
+  const area=node('div','','q');
+  const feedback=live('feedback');
+  const keys=['C','D','F'];
+  const current=()=>Array.from({length:3},(_,i)=>state.answers[prefix+i]).filter(Boolean);
+  const buttons=group.multi.map((sentence,i)=>button(letters[i]+') '+sentence,()=>{
+    const picked=current();
+    if(picked.length===3||picked.some(x=>x.value===letters[i])) return;
+    const ok=keys.includes(letters[i]);
+    state.answers[prefix+picked.length]={value:letters[i],ok};
+    save();paint();update();
+    feedback.textContent=(start+picked.length)+'. '+(ok?'✓ Дұрыс':'✗ Қате');
+    feedback.className='feedback '+(ok?'good':'bad');
+  },'option'));
+  const list=node('div','','options');
+  list.lang='en';list.append(...buttons);
+  const count=node('p','','muted');
+  function paint(){
+    const picked=current();
+    count.textContent='Таңдалды '+picked.length+' / 3';
+    buttons.forEach((btn,i)=>{
+      const answer=picked.find(x=>x.value===letters[i]);
+      btn.disabled=Boolean(answer)||picked.length===3;
+      if(answer)btn.classList.add(answer.ok?'good':'bad');
+    });
+  }
+  paint();
+  area.append(count,list,feedback);
+  return area;
+}
+function renderTest(index) {
+  const section=sections[index];
+  const header=card();
+  const title=node('div','','section-head');
+  const label=live('muted');
+  const progress=node('progress');progress.max=20;progress.setAttribute('aria-label','Жауап берілген сұрақ саны');
+  title.append(node('h2',section.name),label);
+  header.append(title,progress);
+  view.append(header);
+  const review=card('Қатемен жұмыс');
+  const reviewBody=node('div');
+  review.append(reviewBody);
+  let number=1;
+  const reviewItems=[];
+  section.groups.forEach((group,g)=>{
+    const el=card('Task '+(g+1)+' · '+group.title);
+    const intro=node('p',group.intro,'muted');intro.lang='en';
+    el.append(intro,references(group));
+    if(group.multi){
+      el.append(multi(group,number,index+'-'+g+'-',update));
+      const multiNumber=number;
+      reviewItems.push({group, multiNumber, groupIndex:g});
+      number+=3;
+    } else {
+      group.questions.forEach((data,i)=>{
+        const id=index+'-'+g+'-'+i;
+        el.append(question(id,number,data,false,update));
+        reviewItems.push({group,id,data,number});
+        number++;
+      });
+    }
+    view.append(el);
+  });
+  view.append(review);
+  function update(){
+    const answers=sectionAnswers(index);
+    label.textContent=points(index)+' / 20 балл · '+answers.length+' / 20 жауап · '+section.minutes+' мин';
+    progress.value=answers.length;
+    navigation();
+    review.hidden=answers.length!==20;
+    if(review.hidden||reviewBody.hasChildNodes()) return;
+    const wrong=answers.filter(a=>!a.ok).length;
+    reviewBody.append(node('p',wrong ? 'Алғашқы нәтиже '+points(index)+' / 20 балл. Қате кеткен тапсырмаларды қайта орында.' : 'Барлық жауап дұрыс. Нәтиже 20 / 20 балл.'));
+    const seen=new Set();
+    const fixOptions=[
+      ['C) Matematics are my favourite subject','Mathematics is my favourite subject.','Mathematics are my favourite subject.'],
+      ['D) I am not sure if she has some brothers.','I am not sure if she has any brothers.','I am not sure if she have any brothers.'],
+      ['F) During I was at home, a salesman called.','While I was at home, a salesman called.','During I were at home, a salesman called.']
+    ];
+    reviewItems.forEach(item=>{
+      if(item.group.multi){
+        const incorrect=Array.from({length:3},(_,i)=>state.answers[index+'-'+item.groupIndex+'-'+i]).filter(x=>!x.ok);
+        const missing=['C','D','F'].filter(letter=>!answers.some(x=>x.ok&&x.value===letter&&Array.from({length:3},(_,i)=>state.answers[index+'-'+item.groupIndex+'-'+i]).includes(x)));
+        missing.forEach((letter,i)=>{
+          const [prompt,...opts]=fixOptions[['C','D','F'].indexOf(letter)];
+          const itemNumber=item.multiNumber+i;
+          reviewBody.append(node('p','Таңдаған жауабың: '+incorrect[i].value,'muted'),
+            question('fix-'+index+'-'+letter,itemNumber,['Choose the corrected sentence: '+prompt,['A'],opts],true,()=>{}));
+        });
+        return;
+      }
+      const first=state.answers[item.id];
+      if(first.ok)return;
+      if(!seen.has(item.group)){reviewBody.append(references(item.group,true));seen.add(item.group);}
+      const options=item.data[2];
+      const given=options?first.value+') '+options[letters.indexOf(first.value)]:first.value;
+      reviewBody.append(node('p','Алғашқы жауап: '+given,'muted'),question(item.id,item.number,item.data,true,()=>{}));
+    });
+    if(index<sections.length-1)reviewBody.append(button('Келесі бөлім',()=>open(index+1),'primary'));
+  }
+  update();
+}
+function render(){
+  navigation();
+  view.replaceChildren();
+  renderTest(active);
+}
+render();
+</script>
+</body>
+</html>
