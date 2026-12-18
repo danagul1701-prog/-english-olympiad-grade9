@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="kk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9-сынып · Ағылшын тілі олимпиадасы</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#192a38;background:#edf3f2;--ink:#103740;--accent:#116b65;--border:#cbdcda}*{box-sizing:border-box}body{margin:0}header{background:var(--ink);color:white;padding:1.6rem 1rem}header>div,nav>div,main{max-width:760px;margin:auto}h1{font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.13;margin:.35rem 0}.meta{color:#c0e7dd;margin:0}nav{background:#fff;border-bottom:1px solid var(--border);padding:.5rem .7rem}nav>div{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}nav button{padding:.5rem .15rem;font-size:clamp(.75rem,2.7vw,1rem)}nav small{display:block;font-size:.85em}main{padding:.8rem .75rem 3rem}.card{background:white;border:1px solid var(--border);border-radius:15px;margin:.8rem 0;padding:clamp(.85rem,3vw,1.5rem)}h2,h3{line-height:1.3;margin:.1rem 0 .65rem}p{margin:.55rem 0}.passage{padding:.8rem;background:#eef5f3;border-radius:9px}button,input,select,textarea{font:inherit;color:inherit}button{min-height:44px;padding:.55rem .85rem;border-radius:8px;background:#fff;border:1px solid #9bb8b4;cursor:pointer;font-weight:650}button.primary,button[aria-pressed=true]{color:#fff;background:var(--accent);border-color:var(--accent)}button:disabled{cursor:default;opacity:.75}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #267dd7;outline-offset:2px}form{border-top:1px solid var(--border);padding-top:.8rem;margin-top:1rem}fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:.55rem;font-weight:700}input,textarea,select{padding:.58rem;border:1px solid #9bb8b4;border-radius:8px;background:white;max-width:100%}input[type=text]{width:min(100%,25rem);display:block;margin-bottom:.55rem}textarea{width:100%;min-height:12rem;resize:vertical}.choice{display:block;text-align:left;width:100%;margin:.35rem 0}.good,.bad{padding:.42rem .65rem;border-radius:7px}.good{background:#dbf2e5;color:#134c2c}.bad{background:#fae7e4;color:#842d22}summary{cursor:pointer;font-weight:650}.score{font-size:1.18rem;font-weight:750}.rubric{display:flex;gap:.8rem;justify-content:space-between;align-items:center;margin:.5rem 0}.rubric input{width:5rem}details{margin:.75rem 0}section{scroll-margin-top:1rem}
+</style>
+<header><div><p class="meta">9-сынып · 2022–2023 · I тур</p><h1>Ағылшын тілі олимпиадасы</h1><p class="meta">Облыстық кезеңге дайындық · 120 минут · 100 балл</p></div></header>
+<nav aria-label="Бөлімдер"><div id="tabs"></div></nav>
+<main id="work"></main>
+<script>
+const [sections, prompts, practiceAudio] = [[["Listening", 20, [["Task 1 · Complete the conversations", "Listen and fill in the missing words. Example 0 – twelve.", [], [["B: Sorry, I am … for lunch today. There is no time.", null, ["not going"]], ["A: Why? What …?", null, ["are you doing"]], ["B: Anton and I … someone.", null, ["are interviewing"]], ["B: It’s for the … position. She is waiting in reception. Sorry. See you later.", null, ["web editor"]], ["A: … Chantelle?", null, ["where is", "where's"]], ["B: She isn’t working here today. She is ….", null, ["at home"]], ["B: She is finishing her report. Her boss wants it for … tomorrow morning.", null, ["7.30", "7:30", "seven thirty", "half past seven"]], ["B: They are doing the … for that new finance software all day.", null, ["training course"]], ["A: When are they …?", null, ["back"]], ["B: At about …", null, ["17.45", "17:45", "a quarter to six", "quarter to six", "5:45", "5.45"]]]], ["Task 2 · Basil the Bee", "Listen to the interview and choose A, B or C.", [], [["What were Joel's first thoughts about making the movie?", ["The story will be hard to plan.", "It will be a quick job.", "It will be lots of fun."], 1], ["What does Joel say about Basil the Bee?", ["Basil's appearance is based on Joel.", "Joel's face is fatter than Basil's.", "They look quite similar."], 2], ["How does Joel describe Basil the Bee?", ["He is cute and funny", "He is round and lazy", "He is good-looking and brave"], 0], ["Joel says his little daughter", ["is afraid of bees.", "isn't really old enough to enjoy the movie.", "doesn't understand her father's connection to the movie."], 2], ["Who likes to watch the cartoon before going to bed?", ["His oldest son", "His whole family", "His little daughter"], 2], ["Who did Joel originally plan the movie for?", ["young children", "teenagers", "people of all ages"], 2], ["Joel thinks people approve of bees because", ["bees are like humans in several ways.", "people enjoy eating honey.", "people can make money from keeping bees."], 0], ["How does Joel feel about most insects?", ["He thinks the insect world is interesting to study.", "He likes bees better than other insects.", "He enjoys watching insects in his garden."], 1], ["Who have a complicated society?", ["young children", "bees", "actors voicing cartoons"], 1], ["What did he show his children while he was working on the cartoon?", ["the whole cartoon", "parts of the cartoon", "bees in the garden"], 1]]]]], ["Reading", 35, [["Task 1 · Telephoning", "Write no more than three words from the text.", ["Making phone calls can be difficult enough in your mother tongue. Telephoning in a foreign language tends to be an extremely stressful activity for a language learner. There are a number of reasons for this. You are often telephoning strangers (if you were phoning family and friends you might use your own language). When you are telephoning, you cannot see the person you are speaking to, or their expressions, gestures, or surroundings, and so you miss a lot of the clues which usually help you to understand the meaning of what they are saying. It seems to be more difficult to ask people to repeat things on the telephone than it would be if you were speaking to them face-to-face. There is also the problem of unfamiliar 'telephone language', such as just connecting you. Also, the formulas which staff in businesses are now taught to use when answering the telephone, such as Hello, this is London Insurance, Mary speaking; how may I help you?, all said extremely fast and it makes all the phrases difficult to catch from the first time. Digitized messages, such as You are through to the Shah Cinema. If you require the times of films, press I. If you want to book a ticket, press 2 are also common now and you may not ask to repeat or to slow down. One more thing that people really underestimate that telephone habits vary from culture to culture. Many cultures, for instance, put most or all of the responsibility on the caller for identifying him/herself and pursuing what he or she wants, while a few make the recipient equally responsible for doing so. Finally, a non-linguistic factor that has to be mentioned, a poor connection can lead to misunderstandings and double possible language barriers of a language learner."], [["How many problems with telephoning in a foreign language have been mentioned? – …", null, ["8", "eight"]], ["Who do you usually call when you have to speak a foreign language? – …", null, ["strangers", "a stranger"]], ["What do we miss a lot when we do not see speaker’s expressions, gestures, or surroundings while talking on phone? – …", null, ["clues"]], ["What seems to be easier to ask when people speak face-to-face? – …", null, ["to repeat", "to repeat things"]], ["What is usually uncommon when talking on phone in a foreign language? – …", null, ["telephone language"]], ["What type of telephone messages is it impossible to slow down? – …", null, ["digitized", "digitized messages"]], ["What can be different in American and British cultures? – …", null, ["telephone habits"]], ["What do people do about cultural differences in telephoning? – …", null, ["underestimate"]], ["Who is responsible for a conversation flow in many cultures? – …", null, ["a caller", "the caller", "caller"]], ["Which problem is different but anyway may affect the telephoning? – …", null, ["a poor connection", "poor connection"]]]], ["Task 2 · Surf life saver", "Read the article and choose A, B or C.", ["Maggie Smith is a 15-year-old student from Tampa Beach in Florida. Maggie spends most of her free time on the beach because she is also a surf life saver. When she’s older, she hopes to work as a life saver in some of the most famous surf beaches in the world, Arugam Bay in Sri Lanka or Pipeline in Hawaii. A surf life saver’s job is to save the lives of everybody on the beach or in the water but they don’t get any money for this. Maggie joined surf life savers with her older brother and sister when she was just five years old. ‘We lived near the beach but my parents were very busy in their shop. This club was a great way to meet other children, stay fit and healthy and most importantly we could spend hours on the beach. We learnt to swim and surf at an early age. At the age of 14 I became a surf life saver and soon after that I saved somebody in the sea.’ Maggie loves looking after people on the beach. ‘Everybody can see us on the beach because we wear horrible red and yellow hats, shirts and shorts. If you can’t see us that means we can’t see you so maybe you aren’t safe’."], [["A surf life saver", ["earns a lot of money.", "isn’t paid anything.", "doesn’t help anybody."], 1], ["Maggie is", ["younger than her brother.", "the oldest in her family.", "older than her brother."], 0], ["Maggie’s mum and dad", ["had a lot of free time.", "had a small business.", "lived far from the beach."], 1], ["Maggie first helped a swimmer", ["when she was very young.", "a year ago.", "this year."], 1], ["Maggie enjoys", ["wearing red and yellow clothes.", "looking at people.", "making sure people are safe."], 2], ["What advice does Maggie give to beach users?", ["Make sure you can see the life saver.", "Become a life saver!", "You must wear a hat."], 0], ["Maggie Smith doesn’t", ["go to school.", "like the beach.", "work in Sri Lanka."], 2]]], ["Task 3 · True or False", "Decide whether the explanation after the dash is true or false.", [], [["During the exam, a pencil and eraser are required. - The people organising the exam will provide you with a pencil and an eraser.", ["True", "False"], 1], ["The doctors forced him to stop smoking. - The doctors asked him to stop smoking.", ["True", "False"], 1], ["Classes on Wednesday afternoons are optional. - It is not necessary to attend classes on Wednesday afternoons", ["True", "False"], 0]]]]], ["Use of English", 30, [["Task 1 · Country quiz", "Choose the correct answer.", [], [["Which of the following is the royal residence?", ["Westminster Palace", "Buckingham Palace", "The Tower", "Whitehall"], 1], ["On the Welsh flag, we can see …", ["three crosses.", "a lion.", "a dragon.", "a daffodil."], 2], ["What monument is in the centre of Trafalgar Square?", ["The Statue of Eros", "Nelson’s Column", "The Monument to Queen Victoria", "Peter Pan Statue"], 1], ["Who were King Arthur’s companions?", ["Merry men", "Common warriors", "Legendary heroes", "The Knights of the Round Table"], 3], ["Thanksgiving Day is celebrated in …", ["November.", "August.", "February.", "December."], 0]]], ["Task 2 · Fashion contest", "Choose the word or phrase that fits each gap.", ["Symbat is 14 years old student from Taraz and she (0) … making her own clothes. She has always enjoyed (6) … pictures of people wearing different clothes and she’s very interested (7) … fashion. Last week she (8) … a fashion contest and she won! ‘(9) … was really wonderful to win,’ says Symbat. ‘I made a beautiful evening dress for my birthday party (10) … next month. My granny (11) … with it – and the judges loved it! Now (12) … my school friends (13) … clothes for them. (14) … I’m older I’d like to have a job making clothes for famous people. That would be the (15) …job in the world!’"], [["Gap 6", ["draw", "drawing", "to draw"], 1], ["Gap 7", ["in", "with", "by"], 0], ["Gap 8", ["entered", "come up", "start up"], 0], ["Gap 9", ["There", "It", "I"], 1], ["Gap 10", ["the", "in", "–"], 2], ["Gap 11", ["helps me", "helped me", "help me"], 1], ["Gap 12", ["all", "every", "each"], 0], ["Gap 13", ["want to make", "want me make", "want me to make"], 2], ["Gap 14", ["If", "When", "Until"], 1], ["Gap 15", ["good", "better", "best"], 2]]], ["Task 3 · Verb forms", "Write the correct verb form in each box. All blanks in a question must be correct to earn the point.", [], [["While Saule … (do) her homework yesterday evening, I was in the kitchen. I was cooking her favourite dish because I … (want) to surprise her.", null, ["was doing", "wanted"]], ["Usually ‘Use of English section’ … (design) to measure your ability to recognize language that is appropriate for standard written or spoken English.", null, ["is designed"]], ["I was feeling really nervous about having some medical tests … (do), but my mother assured me that I … (have) nothing to worry about. She promised to accompany me.", null, ["done", "had"]], ["I work as a journalist for international media company so I … (ask) to travel around the world and I … (meet) different people.", null, ["am asked", "meet"]], ["Now I am not ready to present my project but by the end of next week, I …(finish) it,", null, ["will have finished"]]]]]]], ["Write an email to your friend. Describe an unusual hobby you would like to start. Write why it is unusual, why you are interested in it, what equipment you need, etc.", "Write an article to a website about your name. Who and why gave the name to you, what it means, its origins, why \\ why not you want to change it.", "Write an essay to an international website about countries and cultures. Write about gift-giving tradition in Kazakhstan. Write when and what people usually gift and what would be a good present to a teenager.", "Your class is expecting exchange students from the UK. The school committee asked you to suggest ideas about a day-trip to a nearby area. Give your opinion about two possible places to visit and related activities. Describe advantages and disadvantages, decide what is the best option.", "You read an article about environment protection in the USA. Write a letter to the editor expressing your views on the issue in Kazakhstan. Describe how the environment is protected, what is still necessary to do, what teenagers and school can do to be more eco-friendly.", "Write an advice letter to an online magazine for teenagers. Write how to do public speaking, describe preparation routine, on-stage behavior, post-speaking reflection, etc.", "Write a blog about three professions that will not be necessary in 10-20 years. Explain your choice, give arguments and examples.", "Write a letter to your school website. Write what website page you would like to start in your school website. List topics you would like to include and why, describe structure, feedback options and overall policy of your potential page."], ["Conversation one. Come on Sandra, it’s twelve o’clock. Let’s go for lunch. Sorry, I am not going for lunch today. There is no time. Why? What are you doing? Anton and I are interviewing someone. What? Now? It’s for the web editor position. She is waiting in reception. Sorry. See you later. Bye. Conversation two. Where is Chantelle? She isn’t working here today. She is at home. Why? She is finishing her report. Her boss wants it for seven thirty tomorrow morning. Conversation three. Where are Bill and Sofia going? They are doing the training course for that new finance software all day. When are they back? At about a quarter to six.", "Today I’m talking to Joel Jones about Basil the Bee. Joel, what did you think when you started? I thought the whole job would be quick. I soon learned I was wrong. People often say Basil and I look quite similar. I’d describe him as cute and funny. My little daughter enjoys watching it but she doesn’t understand that her father helped make it. She asks to watch it before going to bed. From the start I wanted the film to be for people of all ages. I think people approve of bees because bees are like humans in several ways. They work together and have a complicated society. I like bees better than other insects. While I was working on the film, I showed my children parts of the cartoon."]];
+const work = document.querySelector('#work');
+const tabs = document.querySelector('#tabs');
+const storageKey = 'regional-grade9-english-2022-2023-v1';
+const initial = () => ({answers:[{}, {}, {}], finished:[false,false,false], topic:0, essay:'', marks:['','','','']});
+let state = initial();
+try { state = JSON.parse(localStorage.getItem(storageKey)) || state; } catch {}
+function save(){
+  try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {}
+}
+const labels = [...sections.map(section=>section[0]),'Writing'];
+const letters = 'ABCD';
+const normalize = value => value.toLowerCase().replaceAll('’',"'").trim().replace(/[.?!,]+$/,'').replace(/\s+/g,' ');
+const writingScore = () => state.marks.reduce((total,mark)=>total+Number(mark),0);
+const score = index => Object.values(state.answers[index]).filter(answer=>answer.correct).length;
+let active = 0;
+function el(tag,text,parent,cls){
+  const item = document.createElement(tag);
+  if(text) item.textContent = text;
+  if(cls) item.className = cls;
+  if(parent) parent.append(item);
+  return item;
+}
+function button(text,parent,click,cls){
+  const item=el('button',text,parent,cls);
+  item.type='button';
+  item.addEventListener('click',click);
+  return item;
+}
+function updateScores(){
+  for(const [index,tab] of [...tabs.children].entries()){
+    tab.querySelector('small').textContent = index===3 ? (state.marks.some(Boolean)?writingScore()+'/40':'— / 40') : score(index)+'/20';
+    tab.setAttribute('aria-pressed',String(active===index));
+  }
+  document.querySelector('#score') && (document.querySelector('#score').textContent=active===3 ? 'Writing · '+(state.marks.some(Boolean)?writingScore():'—')+' / 40 балл' : score(active)+' / 20 балл');
+  document.querySelector('#total').textContent='Тексерілгені '+[0,1,2].reduce((n,i)=>n+score(i),0)+' / 60 балл'+(state.marks.every(Boolean)?' · Жалпы '+([0,1,2].reduce((n,i)=>n+score(i),0)+writingScore())+' / 100 балл':'');
+}
+function navigate(index){
+  window.speechSynthesis?.cancel();
+  active=index;
+  render();
+  window.scrollTo(0,0);
+}
+labels.forEach((label,index)=>el('small','',button(label,tabs,()=>navigate(index))));
+function audioControls(parent,script){
+  const status=el('p','',parent);
+  status.setAttribute('role','status');
+  button('Тыңдау',parent,()=>{
+    if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){
+      status.textContent='Бұл браузер дыбыстай алмады. Төмендегі мәтінді пайдаланыңыз.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(script);
+    utterance.lang='en-GB';
+    utterance.rate=.86;
+    utterance.onerror=event=>{
+      if(!['canceled','interrupted'].includes(event.error)) status.textContent='Дыбыстау қолжетімсіз. Төмендегі мәтінді пайдаланыңыз.';
+    };
+    status.textContent='';
+    window.speechSynthesis.speak(utterance);
+  },'primary');
+  button('Тоқтату',parent,()=>window.speechSynthesis?.cancel());
+  const transcript=el('details','',parent);
+  el('summary','Жаттығу мәтінін ашу',transcript);
+  el('p',script,transcript,'passage').lang='en';
+}
+function renderQuestion(group,index,n,question,review){
+  const [prompt,options,key]=question;
+  const stored=state.answers[index][n];
+  const multipleBlanks=!options && index===2;
+  const correctAnswer=options ? (options.length>2?letters[key]+'. ':'')+options[key] : multipleBlanks?key.join(' / '):key[0];
+  review.push({n,prompt,correctAnswer});
+  const form=el('form','',group);
+  const field=el('fieldset','',form);
+  el('legend',n+'. '+prompt,field).lang='en';
+  const feedback=el('p','',form);
+  feedback.hidden=true;
+  feedback.setAttribute('role','status');
+  const controls=[];
+  const lock=()=>{
+    const answer=state.answers[index][n];
+    field.disabled=true;
+    feedback.hidden=false;
+    feedback.textContent=answer.correct?'✓ Дұрыс · 1 балл':'✗ Қате · 0 балл';
+    feedback.className=answer.correct?'good':'bad';
+  };
+  const check=(value,correct)=>{
+    if(state.answers[index][n] || state.finished[index]) return;
+    state.answers[index][n]={value,correct};
+    save();
+    lock();
+    updateScores();
+  };
+  if(options){
+    options.forEach((option,i)=>{
+      const control=button((options.length>2?letters[i]+'. ':'')+option,field,()=>{
+        control.classList.add('primary');
+        check(i,i===key);
+      },'choice');
+      control.lang='en';
+      if(stored?.value===i) control.classList.add('primary');
+    });
+  }else{
+    for(let i=0;i<(multipleBlanks?key.length:1);i++){
+      const input=el('input','',field);
+      input.type='text';
+      input.autocomplete='off';
+      input.autocapitalize='off';
+      input.spellcheck=false;
+      input.required=true;
+      input.setAttribute('aria-label',n+'-сұрақ, '+(i+1)+'-жауап');
+      input.placeholder=multipleBlanks?(i+1)+'-бос орын':'Жауабыңызды жазыңыз';
+      if(stored) input.value=stored.value[i];
+      controls.push(input);
+    }
+    const submit=el('button','Тексеру',field);
+    submit.type='submit';
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      const value=controls.map(input=>input.value.trim());
+      if(value.some(v=>!v)) return;
+      check(value,multipleBlanks ? value.every((v,i)=>normalize(v)===normalize(key[i])) : key.some(k=>normalize(k)===normalize(value[0])));
+    });
+  }
+  if(stored) lock();
+  else if(state.finished[index]) field.disabled=true;
+}
+function renderWriting(parent){
+  el('p','Сегіз тақырыптың бірін таңдаңыз. 130–150 сөз жазыңыз. Ұсынылатын уақыт — 35 минут.',parent);
+  const select=el('select','',parent);
+  select.setAttribute('aria-label','Writing тақырыбы');
+  prompts.forEach((_,i)=>el('option','Тақырып '+String.fromCharCode(65+i),select).value=i);
+  select.value=state.topic;
+  const prompt=el('p',prompts[state.topic],parent,'passage');
+  prompt.lang='en';
+  select.onchange=()=>{state.topic=Number(select.value);prompt.textContent=prompts[state.topic];save();};
+  const essay=el('textarea','',parent);
+  essay.value=state.essay;
+  essay.lang='en';
+  essay.setAttribute('aria-label','Writing мәтіні');
+  const count=el('p','',parent);
+  const updateCount=()=>{
+    const words=essay.value.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)?.length||0;
+    count.textContent=words+' сөз / 130–150';
+  };
+  essay.oninput=()=>{state.essay=essay.value;save();updateCount();};
+  updateCount();
+  const rubric=el('details','',parent);
+  el('summary','Мұғалімнің бағалау парағы · 40 балл',rubric);
+  ['Task Achievement','Coherence and Cohesion','Lexical Resource','Grammatical Range and Accuracy'].forEach((criterion,i)=>{
+    const label=el('label',criterion+' / 10',rubric,'rubric');
+    const mark=el('input','',label);
+    mark.type='number';mark.min=0;mark.max=10;mark.step=1;
+    mark.value=state.marks[i];
+    mark.onchange=()=>{
+      mark.value=mark.value===''?'':String(Math.min(10,Math.max(0,Math.round(Number(mark.value)))));
+      state.marks[i]=mark.value;
+      save();updateScores();
+    };
+  });
+}
+function render(){
+  work.replaceChildren();
+  const top=el('section','',work,'card');
+  el('h2',labels[active],top);
+  el('p','',top,'score').id='score';
+  el('p','',top).id='total';
+  updateScores();
+  if(active===3){renderWriting(top);return;}
+  const index=active;
+  const [,minutes,tasks]=sections[index];
+  el('p','Ұсынылатын уақыт — '+minutes+' минут. Әр дұрыс жауапқа 1 балл.',top);
+  if(index===0) el('p','PDF-те аудио берілмеген. Тыңдау түймесі дайындық мәтінін құрылғының ағылшын дауысымен оқиды.',top);
+  const review=[];
+  let n=0;
+  for(const [taskIndex,[title,instructions,passages,questions]] of tasks.entries()){
+    const card=el('section','',work,'card');
+    el('h3',title,card).lang='en';
+    el('p',instructions,card).lang='en';
+    for(const passage of passages) el('p',passage,card,'passage').lang='en';
+    if(index===0) audioControls(card,practiceAudio[taskIndex]);
+    for(const question of questions) renderQuestion(card,index,++n,question,review);
+  }
+  const end=el('section','',work,'card');
+  end.id='review';
+  if(!state.finished[index]){
+    button('Бөлімді аяқтау',end,()=>{
+      const unanswered=20-Object.keys(state.answers[index]).length;
+      if(unanswered && !window.confirm(unanswered+' сұрақ жауапсыз. Бөлімді аяқтайсыз ба?')) return;
+      state.finished[index]=true;
+      save();
+      render();
+      document.querySelector('#review').scrollIntoView();
+    },'primary');
+    return;
+  }
+  el('h3','Қатемен жұмыс · '+score(index)+' / 20 балл',end);
+  const mistakes=review.filter(q=>!state.answers[index][q.n]?.correct);
+  if(!mistakes.length) el('p','Барлық жауап дұрыс!',end,'good');
+  for(const {n,prompt,correctAnswer} of mistakes){
+    const answer=state.answers[index][n];
+    const item=el('div','',end);
+    el('p',n+'. '+prompt,item).lang='en';
+    const question=tasks.flatMap(task=>task[3])[n-1];
+    const value=Array.isArray(answer?.value)?answer.value.join(' / '):answer?question[1][answer.value]:'Жауап берілмеді';
+    el('p','Сіздің жауабыңыз — '+value,item,'bad');
+    el('p','Дұрыс жауап — '+correctAnswer,item,'good');
+  }
+  button(labels[index+1]+' бөліміне өту',end,()=>navigate(index+1),'primary');
+  button('Бөлімді қайта орындау',end,()=>{
+    if(!window.confirm('Осы бөлімнің жауаптарын өшіріп, қайта бастайсыз ба?')) return;
+    state.answers[index]={};state.finished[index]=false;save();navigate(index);
+  });
+}
+render();
+</script>
+</html>
