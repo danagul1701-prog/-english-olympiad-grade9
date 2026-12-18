@@ -12,13 +12,13 @@ header p{margin:0;color:#bbe0ea}h1{font-size:clamp(2rem,7vw,3.2rem);line-height:
 #scorebar{position:sticky;top:0;z-index:2;background:#edf4f7;padding:8px 0 12px}
 #score{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap}progress{display:block;width:100%;height:10px;accent-color:#176786;margin-top:7px}
 .options{display:grid;gap:8px}button{font:inherit;font-weight:640;min-height:45px;padding:9px 12px;border:1px solid #bdcdda;border-radius:9px;color:#172a3b;background:#fff;text-align:left;cursor:pointer}button:focus-visible{outline:3px solid #21799e;outline-offset:2px}button:disabled{cursor:default;opacity:1}
-.good{color:#126142;background:#edf9f1;border-color:#7eb39b}.bad{color:#982c39;background:#fff0f1;border-color:#d99aa3}.feedback{font-weight:750;margin:9px 0 0}.feedback:empty{display:none}.feedback.good,.feedback.bad{background:transparent}.group-title{margin:22px 0 10px}.primary{color:#fff;background:#176786;border-color:#176786}.muted{color:#435b70}
+.good{color:#126142;background:#edf9f1;border-color:#7eb39b}.bad{color:#982c39;background:#fff0f1;border-color:#d99aa3}.feedback{font-weight:750;margin:9px 0 0}.feedback:empty{display:none}.feedback.good,.feedback.bad{background:transparent}.reading{scroll-margin-top:75px;border-left:4px solid #176786}.reading summary{font-weight:700;cursor:pointer}.reading h3{margin:10px 0 8px}.text-link{display:inline-block;color:#145e77;margin:0 0 10px}.group-title{margin:22px 0 10px}.primary{color:#fff;background:#176786;border-color:#176786}.muted{color:#435b70}
 </style>
 </head>
 <body>
 <header><div class="wrap"><p>Ағылшын тілі · 9-сынып</p><h1>Елтану тесті</h1><p>Облыстық олимпиадаға дайындық · 25 сұрақ</p></div></header>
 <main class="wrap">
-<p class="muted">Әр сұраққа бір жауап таңда. Әр дұрыс жауапқа 1 балл беріледі. 1–5 — олимпиаданың түпнұсқа сұрақтары. 6–25 — өткен жылдардағы олимпиада мәтіндері бойынша құрастырылған тапсырмалар.</p>
+<p class="muted">Алдымен бөлімнің ағылшынша мәтінін оқы. Содан кейін мәтінге сүйеніп, әр сұраққа бір жауап таңда. Әр дұрыс жауапқа 1 балл беріледі. 1–5 — олимпиаданың түпнұсқа сұрақтары. 6–25 — өткен жылдардағы олимпиада мәтіндері бойынша құрастырылған тапсырмалар.</p>
 <div id="scorebar"><div id="score" role="status"></div><progress max="25" value="0" aria-label="Жауап берілген сұрақ саны"></progress></div>
 <div id="quiz"></div>
 <section id="review" aria-labelledby="review-title" hidden></section>
@@ -27,7 +27,7 @@ header p{margin:0;color:#bbe0ea}h1{font-size:clamp(2rem,7vw,3.2rem);line-height:
 <li><a href="https://daryn.kz/ro/2022-2023/oblast/en9.pdf">2022–2023 · «Дарын» · Country Quiz және Reading</a></li>
 <li><a href="https://olympiads.bc-pf.org/english/oblast/2017/9">2016–2017 · Norwich және The Rockies</a></li>
 <li><a href="https://olympiads.bc-pf.org/english/oblast/2020/9">2019–2020 · The Scotland Trip</a></li>
-<li><a href="https://olympiads.bc-pf.org/english/oblast/2022/9">2021–2022 · Reading аталған Reading мәтіні</a></li>
+<li><a href="https://olympiads.bc-pf.org/english/oblast/2022/9">2021–2022 · Shakespeare аталған Reading мәтіні</a></li>
 <li>Пайдаланушы ұсынған «Ағылшын тілі 9 сынып І тур» · Frank Lloyd Wright.</li>
 </ul></details>
 </main>
@@ -37,7 +37,7 @@ const questions = [
   ['On the Welsh flag, we can see …', ['three crosses.','a lion.','a dragon.','a daffodil.'], 2],
   ['What monument is in the centre of Trafalgar Square?', ['The Statue of Eros','Nelson’s Column','The Monument to Queen Victoria','Peter Pan Statue'], 1],
   ['Who were King Arthur’s companions?', ['Merry men','Common warriors','Legendary heroes','The Knights of the Round Table'], 3],
-  ['Thanksgiving Day is celebrated in …', ['November.','August.','February.','December.'], 0],
+  ['In the United States, Thanksgiving Day is celebrated in …', ['November.','August.','February.','December.'], 0],
   ["Which part of England is Norwich in?", ["The West Midlands", "East Anglia", "Cornwall", "Yorkshire"], 1],
   ["Which river runs through the city where the Norwich settlement began?", ["The Thames", "The Severn", "The Trent", "The Wensum"], 3],
   ["Which historical event took place in England in 1066?", ["The Norman invasion", "The Great Fire of London", "The founding of the University of East Anglia", "The signing of the Royal Charter of Norwich"], 0],
@@ -77,6 +77,40 @@ function button(text,fn,cls=''){
   el.addEventListener('click',fn);
   return el;
 }
+const groups = [
+  [0,5,'2022–2023 · Country Quiz','British landmarks and traditions',
+    'Buckingham Palace is the official London residence of the British monarch. Another famous London landmark is Trafalgar Square, where Nelson’s Column stands in the centre. The monument honours Admiral Nelson. Beyond London, Wales has a distinctive flag with a red dragon on a white and green background.',
+    'British legend tells of King Arthur and his companions, the Knights of the Round Table. Across the Atlantic, people in the United States celebrate Thanksgiving in November, usually gathering with family or friends for a meal.'],
+  [5,11,'2016–2017 · Norwich','A city in East Anglia',
+    'Norwich is a city in East Anglia, in eastern England. It grew from a settlement on the River Wensum. By the time of the Norman invasion in 1066, Norwich had become one of England’s larger towns. A Royal Charter later gave it the right to call itself a city and govern its own affairs.',
+    'Norwich is also known for its football team. The players traditionally wear yellow and green, and the team’s nickname is the Canaries.'],
+  [11,13,'2016–2017 · Rocky Mountains','Across the Rockies',
+    'The Rocky Mountains form a great mountain range in western North America. The journey described in the archive begins in Vancouver, a Canadian city on the Pacific coast. Travellers leave Vancouver by train and head east towards the mountains.'],
+  [13,14,'2019–2020 · Reading','A weekend outdoors',
+    'A school group is preparing for a weekend camping trip in the hills of Scotland, one of the four countries of the United Kingdom. The group will travel by minibus and buy food before setting up camp outside the town. Because conditions in the hills can change quickly, the organisers ask everyone to bring clothes suitable for rain.'],
+  [14,16,'2021–2022 · Reading','Rob’s first school play',
+    'As a schoolboy, Rob enjoyed the theatre and was delighted to get his first part in a school play. It was a tragedy by William Shakespeare, the English playwright associated with the sixteenth century. Rob had to play an old man, and he rehearsed carefully to make the scene believable.'],
+  [16,20,'2022–2023 · Reading','Maggie’s plans',
+    'Maggie is a fifteen-year-old student who lives near Tampa Beach in Florida, USA. She spends much of her spare time at the beach because she is a volunteer surf lifesaver. In the future, she hopes to work at one of two well-known surfing locations. One is Arugam Bay in Sri Lanka, and the other is Pipeline in Hawaii.'],
+  [20,25,'Облыстық кезең материалы · Frank Lloyd Wright','A house above a waterfall',
+    'Frank Lloyd Wright studied at the University of Wisconsin before beginning his career in architecture. In Chicago, he designed early homes associated with his Prairie Period. Later in his career, he explored ways to make buildings fit their natural surroundings.',
+    'Fallingwater, a house in Pennsylvania, is a well-known example of this approach. Part of the house extends directly above a waterfall. Its design is an example of organic architecture, an approach that connects a building with the landscape around it.']
+];
+function makeReading(start,title,paragraphs){
+  const reading=element('details','','card reading');
+  reading.id='reading-'+start;
+  reading.open=true;
+  reading.append(element('summary','Оқылым мәтіні'));
+  const heading=element('h3',title);
+  heading.lang='en';
+  reading.append(heading);
+  paragraphs.forEach(text=>{
+    const paragraph=element('p',text);
+    paragraph.lang='en';
+    reading.append(paragraph);
+  });
+  return reading;
+}
 function makeQuestion(index,retry=false){
   const [prompt,options,key]=questions[index];
   const card=element('article','','card');
@@ -97,7 +131,11 @@ function makeQuestion(index,retry=false){
     if(!retry){answers[index]=i;update();}
   }));
   row.append(...buttons);
-  card.append(title);
+  const [start]=groups.find(([from,to])=>index>=from&&index<to);
+  const link=element('a','Мәтінге қайту','text-link');
+  link.href='#reading-'+start;
+  link.addEventListener('click',()=>{document.getElementById('reading-'+start).open=true;});
+  card.append(title,link);
   if(retry)card.append(element('p','Алғашқы жауап: '+letters[answers[index]]+') '+options[answers[index]],'muted'));
   card.append(row,feedback);
   return card;
@@ -124,16 +162,9 @@ function start(){
   answers=Array(questions.length).fill(null);
   review.replaceChildren();
   review.hidden=true;
-  const groups = [
-    [0,5,'2022–2023 · Country Quiz'],
-    [5,13,'2016–2017 · Norwich және Rocky Mountains'],
-    [13,14,'2019–2020 · Reading'],
-    [14,16,'2021–2022 · Reading'],
-    [16,20,'2022–2023 · Reading'],
-    [20,25,'Облыстық кезең материалы · Frank Lloyd Wright']
-  ];
-  quiz.replaceChildren(...groups.flatMap(([start,end,title])=>[
+  quiz.replaceChildren(...groups.flatMap(([start,end,title,readingTitle,...paragraphs])=>[
     element('h2',title,'group-title'),
+    makeReading(start,readingTitle,paragraphs),
     ...questions.slice(start,end).map((_,i)=>makeQuestion(start+i))
   ]));
   update();
