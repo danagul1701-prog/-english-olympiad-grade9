@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9-сынып · Ағылшын тілі олимпиадасы</title>
+<style>
+:root{color-scheme:light;--ink:#142638;--sub:#465b6e;--line:#cfdae4;--blue:#165d82;--paper:#fff;--green:#126245;--red:#a02c3a}
+*{box-sizing:border-box}body{margin:0;background:#edf3f7;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+header{background:#142f46;color:white;padding:44px 20px 39px}header p{margin:8px 0 0;color:#cfe6f0}h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.12;margin:.25em 0}.eyebrow{font-weight:700;color:#a5e6e1}
+.wrap{max-width:850px;margin:auto}main{padding:18px 16px 80px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+button,input,textarea,select{font:inherit}button,select{min-height:46px}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:9px 12px;font-weight:650;text-align:left}
+button:hover{border-color:var(--blue)}button:disabled{cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2683b6;outline-offset:3px}
+nav button{display:grid;align-content:center;gap:2px}nav button[aria-current="true"],.primary{background:var(--blue);color:#fff;border-color:var(--blue)}nav span{font-size:.9rem}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(15px,4vw,26px);margin-bottom:14px}h2,h3{line-height:1.25;margin:0 0 10px}p{margin:0 0 12px}p:last-child{margin-bottom:0}.muted{color:var(--sub)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}progress{width:100%;accent-color:var(--blue);height:12px}.q{padding:17px 0;border-top:1px solid var(--line)}.q:last-child{padding-bottom:0}.q:first-of-type{margin-top:18px}.options{display:grid;gap:8px}.option{width:100%}.option:disabled{opacity:1}.good{color:var(--green);background:#edfaf2;border-color:#72aa93}.bad{color:var(--red);background:#fff0f0;border-color:#d29ba3}.feedback{font-weight:650;margin:9px 0 0}.feedback:empty{display:none}.feedback.good,.feedback.bad{background:none}.field{display:flex;gap:8px;flex-wrap:wrap}.field input{flex:1;min-width:150px}.field input,textarea,select{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:10px}select,textarea{width:100%}textarea{min-height:240px;resize:vertical;margin:8px 0}.audio{display:flex;gap:8px;flex-wrap:wrap}details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;padding:8px 0}summary{cursor:pointer;font-weight:700;padding:7px 0}details p:first-of-type{margin-top:10px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.choice-number{font-weight:750;color:var(--blue)}
+@media(max-width:620px){nav{grid-template-columns:repeat(2,1fr)}header{padding-top:27px;padding-bottom:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">9-сынып · Ағылшын тілі</div><h1>Облыстық олимпиадаға дайындық</h1><p>І тур · 4 бөлім · 120 минут</p></div></header>
+<main class="wrap"><nav id="nav" aria-label="Тест бөлімдері"></nav><div id="view"></div></main>
+<script>
+const sections = [{"name": "Listening", "minutes": 20, "groups": [{"title": "Mani and James", "intro": "Listen twice, then decide if each sentence is correct (C) or incorrect (IC).", "questions": [["James is pleased about his parents' plan.", ["B"], ["Correct (C)", "Incorrect (IC)"]], ["Mani knows where James's parents work.", ["A"], ["Correct (C)", "Incorrect (IC)"]], ["James is uncertain about the bus services.", ["A"], ["Correct (C)", "Incorrect (IC)"]], ["Mani thinks James may be able to benefit from the situation.", ["A"], ["Correct (C)", "Incorrect (IC)"]], ["James's parents have recently offered to buy him a motorbike.", ["B"], ["Correct (C)", "Incorrect (IC)"]], ["James's mother believes James is very sensible for his age.", ["B"], ["Correct (C)", "Incorrect (IC)"]]], "audio": "Mani: Hello? James: Mani, hi! James here. Can you talk? Mani: Sure, I'm on the bus. James: Well, look, my mum and dad have just - I can't believe it, you'll never guess - Mani: OK, so what is it? James: They've only decided we're gonna live in some village - out in the middle of nowhere! Mani: Why've they done that? James: Not for me, that's for sure. Dad says it'll cut our living costs because houses aren't so expensive there but I don't see it. I mean, we'll spend more on petrol getting to the city, won't we? Mani: But your mum and dad work from home, and you've got your student card for the bus. James: If there is one. Buses don't often go to the countryside nowadays. Anyway not in the evenings. I'll be stuck out there, like, with no social life. Mani: Mm, but perhaps you can get something good out of all this. James: Like -? Mani: Well, like, um, oh - I know, yeah! You know you just asked your dad if you could have a motorbike and he said no cos it was expensive and you could always use the bus? Well, now you can say that you've got to have one so they don't have to drive you everywhere. He can't argue with that, can he? James: Mani, you're brilliant. That's perfect! Yeah, I'll be able to use it to go to school and get some really good gear, you know, a leather jacket and everything. Oh, but, what about Mum? She said she didn't want me going around on a motorbike cos they're not safe, specially at night; she says I'm too young and irresponsible. She'd never agree Mani: But James, if you agree with all this living in the country plan, be really helpful and stuff, maybe she'll begin to think you are sensible, and see it's a practical thing as well. James: Yeah, perhaps. Guess it's worth trying. Mani: Oh, here's my stop. Catch you later? James: Yeah, Bye."}, {"title": "Science World", "intro": "Listen twice, then fill in the missing information. Museum admission: £3 for adults and £2 for children. Special Events are priced separately.", "questions": [["Electricity workshop — …", ["Monday afternoon", "Monday pm"]], ["Experiments with … — Wednesday morning", ["water"]], ["Talk about space travel by a well-known scientist from … — Saturday evening", ["America", "USA", "US", "United States", "United States of America", "the United States", "the USA", "the United States of America"]], ["Tickets for Special Events cost extra for adults — £ …", ["£1.75"]], ["Get tickets direct from Science World on 284311, or from the …", ["tourist office", "tourist offices"]], ["Newton Cafe is next to the …", ["beach"]], ["Phone Science World for a free ticket to the exhibition about …", ["computers", "computer"]]], "audio": "This week in the local activities part of the show, we're taking a look at Science World, the new place to visit for a family day out. During your visit you'll be able to find out about all the latest developments in science, as well as trying lots of experiments for yourself. This is no ordinary museum, I promise you! There's a programme of special events, which next week includes an Electricity Workshop on Monday afternoon, and the chance to do some experiments with water on Wednesday morning. Of special interest is the regular Saturday evening talk: next week Science World welcomes a famous American scientist who is going to talk about space travel. It isn't expensive to visit Science World, with tickets priced at three pounds for adults and two pounds for children. Talks and other special events are extra, though, with an entrance fee of one pound seventy-five for adults and there are reductions for children. If you want to go to a special event or talk, then book your tickets direct from Science World on 284311, or pick them up from the tourist office. While you're at Science World, you'll be able to enjoy a snack in the Newton Cafe - it's a bit small, but the food is good. It's open all day and it has a lovely view because it's beside the beach. Still not sure? Well, why not give Science World a call on 284311? If you say you heard about Science World on this programme they will send you one free ticket to next month's exhibition which is about computers. It's suitable for families and school parties. And now let's look at ..."}, {"title": "Rachel Anderson", "intro": "Listen to the interview twice, then choose the best answer.", "questions": [["For Rachel, what was the first step on the road to her present career?", ["A"], ["She met a relative of a", "She read an article in a", "A footballer offered her a job. footballer. newspaper."]], ["Which of these is part of Rachel's job?", ["C"], ["She represents fifteen clubs.", "She writes articles for", "She gives advice about newspapers. money."]], ["In her job, Rachel", ["B"], ["always knows how much she", "is not always paid", "works as part of a large team. will earn. immediately by her clients."]], ["Rachel's first contact with football came through", ["B"], ["her family.", "her friends.", "her first job."]], ["Rachel complains about a social event because", ["A"], ["she was prevented from", "she was not invited to attend.", "she was not a member of the attending. club"]], ["Rachel says that a woman working in football must", ["C"], ["act like a man", "be good at football", "work harder than men"]], ["Rachel says her family benefits from her", ["A"], ["professional contacts.", "international experience.", "knowledge of football."]]], "audio": "Interviewer: I'd like to welcome Rachel Anderson, Britain's first licensed female football agent. How did you become a football agent, Rachel? Rachel: It was by accident really. Eight years ago I was on an aerobics teaching course and after class one day, I was talking about West Ham Football Club. One of their players, Julian Dicks, was being criticized by the tabloid newspapers and I was angry because he was the best footballer I'd seen and the papers were giving him a hard time. I discovered later that his wife was one of the people listening to me. I was embarrassed, as you can imagine, but she said I was right. She said Julian didn't deal with the press very well and she asked me for advice on dealing with the media. Then a bit later Julian challenged me to be his agent for a year. Interviewer: Mmm, I see. So can you explain what a football agent does? Rachel: Well, from seven in the morning until, sometimes, eleven at night, I talk to club chairmen, players, lawyers and the press. I have thirty-one players from fifteen different clubs. If a player is happy at a club, I have to make sure they become well-known, so for example I work to get them sponsorship deals. Interviewer: I see. Rachel: I also find new clubs for unhappy players, that means working on transfer deals, and I take care of press engagements. I always encourage players to have a back-up career in case they're injured. And I try to point them in the right direction financially. I want them to understand they need to save money instead of buying another expensive car. Interviewer: Now, do you mind if I ask how much does one earn as an agent? Rachel: Er, upwards of £100,000. One good year I made £500,000. But I do have a lot of expenses. I travel a lot – I take around three flights a week - and I have five people working for me. And the players don't pay any of my expenses. As their agent, they give me three per cent of everything they earn. But I might work for a player for two years before asking them to pay me anything. That way I can get good players very early on. Interviewer: Ah. So have you always loved football? Rachel: As a young girl, I wasn't supposed to be interested in football. My family were rugby fans and football was considered unacceptable! But I used to sneak to football matches with the boys from school. Then in my late teens I worked for three years for the president of the International Football Federation. He took me to some matches and that re-awakened my love of the game. Interviewer: Have you ever played football yourself? Rachel: Certainly not. At my school, girls only played 'hard' games like hockey or netball. The sort of games where you get serious injuries. None of the 'soft stuff' that goes on the football field! Interviewer: Is it difficult being a female agent in a men’s game? Rachel: The only problem I've encountered was when I was banned from the annual dinner of the Professional Footballers Association. I'd been invited by one of my clients, but I was told that the dinner was a male-only event. Even though I live, breathe and work in football, I wasn't allowed in. Interviewer: So what did you do about it? Rachel: I took legal action. When the case was heard, the PFA argued that as it was a private dinner, not a public occasion, they could ban women and whoever else they wanted to. The court hasn't made a decision yet. Interviewer: Did you have to change to fit into the footballing world? Rachel: I made a conscious effort not to behave like a man. I'm not that kind of person and I don't need to be a man to get respect. Interviewer: Would you like to see more women working in football? Rachel: Only if they're good enough at what they do. They should only succeed on their merits, but as in most walks of life, women in football have to do that much more than their male colleagues to be successful. Interviewer: And how often do you watch a match? Rachel: I watch three or four games a week. If I'm deciding whether to represent a player, I have to see him play. The first thing a manager will ask if I'm trying to fix a deal is 'Have you seen him play?' Interviewer: Now, what does your family think of your career? Rachel: I think they're proud of me. I'm away a lot but my husband is very tolerant. My children are university students and well I think their friends respect them because they have a mother who knows the best footballers. Interviewer: Rachel Anderson, thank you very much for talking to me, Rachel: Thanks."}]}, {"name": "Reading", "minutes": 30, "groups": [{"title": "Frank Lloyd Wright", "intro": "Read the text and choose the correct answers.", "questions": [["Why is Frank Lloyd Wright considered one of the world's most influential architects?", ["B"], ["He trained with a construction company for over two years.", "He designed homes and buildings that reflected both urban and natural environments.", "His book written in Europe became the most sold architectural guide.", "He graduated from the University of Wisconsin with honors."]], ["What was significant about Wright's Prairie Period?", ["A"], ["It focused on designing homes specifically suited to urban Chicago.", "It marked the beginning of his career as an internationally renowned architect.", "It emphasized the integration of buildings into natural surroundings.", "It included the construction of Falling Water in Pennsylvania."]], ["Why did Frank Lloyd Wright leave the United States for Europe?", ["C"], ["He wanted to study European architectural traditions.", "He was offered prestigious commissions in Europe.", "His personal life created controversy, making it difficult for him to find work in the U.S.", "He sought inspiration for his book on architectural design."]], ["How did Wright's book written in Europe contribute to architectural traditions?", ["B"], ["It focused exclusively on his Prairie Period designs.", "It highlighted architectural ideas that influenced several traditions.", "It was the first book to discuss the design of Falling Water.", "It criticized European architectural techniques."]], ["What architectural philosophy did Wright establish upon his return to the U.S.?", ["C"], ["Designing buildings that reflect urban landscapes.", "Constructing homes inspired by European traditions.", "Creating structures that harmonize with the surrounding natural environment.", "Developing skyscrapers that dominate city skylines."]], ["In the sentence ‘His career is a testament to innovation and resilience,’ what does the word ‘testament’ most closely mean?", ["C"], ["A physical structure built to showcase his work", "A book written about his achievements", "A symbol or proof of his achievements", "A collection of his designs"]], ["The phrase ‘tailored to the urban environment’ suggests that Wright's homes were:", ["D"], ["Focused on aesthetic appeal over functionality", "Designed for rural areas", "Generalized designs for any location", "Custom-built to fit the needs of citylife"]], ["The word ‘scrutiny’ in the sentence ‘This public scrutiny and its impact on his reputation...’ implies:", ["B"], ["Encouragement", "Observation or examination", "Approval", "A lack of interest"]], ["In the phrase ‘Wright shifted his focus to creating buildings that harmonized with their natural surroundings,’ the word ‘harmonized’ most closely means:", ["D"], ["Created a contrast", "Dominated the landscape", "Designed in isolation", "Blended or integrated"]], ["What does the word ‘epitomizes’ in the context of \"…epitomizes this philosophy\" mean?", ["A"], ["Perfectly exemplifies", "Contradicts", "Analyzes", "Criticizes"]]], "reference": ["Frank Lloyd Wright is regarded as one of the most influential architects in history and remains the most renowned American architect to this day. His career is a testament to innovation and resilience, despite personal and professional challenges.", "Wright enrolled at the University of Wisconsin, where he gained practical experience by working with a construction company. However, his time at the university was short-lived; he left after less than two years and did not complete his degree.", "In Chicago, Wright began designing homes that were meticulously tailored to the urban environment. These designs marked what would later be recognized as his Prairie Period, a pivotal phase in his career. Unfortunately, Wright's personal life became the subject of widespread gossip among Chicago's residents, leading many to question his moral character. This public scrutiny and its impact on his reputation ultimately hindered his ability to secure commissions, compelling him to leave the country.", "While in Europe, Wright authored a book that featured illustrations of his architectural works. This publication not only showcased his innovative designs but also served as a source of inspiration for various architectural traditions. The book's success led to the proliferation of publications analyzing and celebrating his designs.", "Upon returning to the United States, Wright shifted his focus to creating buildings that harmonized with their natural surroundings. This approach marked the beginning of a new architectural philosophy that emphasized the integration of structures with the environment. His most iconic work, Falling Water in Pennsylvania, epitomizes this philosophy. Constructed over a waterfall and nestled within a forest, the building remains a masterpiece of organic architecture, blending seamlessly with its natural setting."]}, {"title": "Choosing a hotel", "intro": "Match each person to the most suitable hotel. A hotel can be used twice.", "questions": [["Giorgos wants to be able to swim, but is not interested in other sports. He'd like to spend the weekend somewhere quiet in the country. The hotel must have a car park.", ["F"], ["The Star Hotel", "York House", "The Grange Hotel", "Rosewood Guesthouse", "The Blue Lion Hotel", "Blantyre Manor", "Victoria House", "The Spring Park Motel"]], ["Felipe and Gabriela want to spend the weekend in the city centre near the railway station with their one-year-old son. They want to be able to walk everywhere. They plan to eat in restaurants.", ["G"], ["The Star Hotel", "York House", "The Grange Hotel", "Rosewood Guesthouse", "The Blue Lion Hotel", "Blantyre Manor", "Victoria House", "The Spring Park Motel"]], ["Julia and Robert are travelling by car and want to park at their hotel. They don't want to be further than ten kilometres from the city. They want to swim every day and have dinner at the hotel.", ["D"], ["The Star Hotel", "York House", "The Grange Hotel", "Rosewood Guesthouse", "The Blue Lion Hotel", "Blantyre Manor", "Victoria House", "The Spring Park Motel"]], ["Monica would like to stay somewhere in the countryside where there are organised activities so that she can meet other people. As she has some work to do, e-mail facilities must be available.", ["B"], ["The Star Hotel", "York House", "The Grange Hotel", "Rosewood Guesthouse", "The Blue Lion Hotel", "Blantyre Manor", "Victoria House", "The Spring Park Motel"]], ["Adam and Barbara need to stay somewhere in the city which provides lunch and dinner and has a car park. Their three children all enjoy sport.", ["A"], ["The Star Hotel", "York House", "The Grange Hotel", "Rosewood Guesthouse", "The Blue Lion Hotel", "Blantyre Manor", "Victoria House", "The Spring Park Motel"]], ["Alex is traveling alone and wants to stay somewhere in the city where evening entertainment is provided. He enjoys socializing with local people and other guests but does not mind eating outside the hotel. A nearby parking spot would also be convenient.", ["E"], ["The Star Hotel", "York House", "The Grange Hotel", "Rosewood Guesthouse", "The Blue Lion Hotel", "Blantyre Manor", "Victoria House", "The Spring Park Motel"]], ["Maria and Thomas are visiting the area by train and would like to stay somewhere outside the city where they can be collected from the station and easily join organized tours. They plan to explore the region but want a hotel with basic business facilities, as they may need to send emails.", ["C"], ["The Star Hotel", "York House", "The Grange Hotel", "Rosewood Guesthouse", "The Blue Lion Hotel", "Blantyre Manor", "Victoria House", "The Spring Park Motel"]], ["Jacob and his friends are driving and want to stay somewhere outside the city but not too far from it. They need convenient access to a motorway, car parking space, and a nearby cafe where they can eat breakfast, lunch, and dinner.", ["H"], ["The Star Hotel", "York House", "The Grange Hotel", "Rosewood Guesthouse", "The Blue Lion Hotel", "Blantyre Manor", "Victoria House", "The Spring Park Motel"]], ["Liam is attending a conference in the city and wants a hotel that offers breakfast and is close to public transportation. He does not need parking, but he prefers a hotel where he can engage in evening activities after his conference.", ["E"], ["The Star Hotel", "York House", "The Grange Hotel", "Rosewood Guesthouse", "The Blue Lion Hotel", "Blantyre Manor", "Victoria House", "The Spring Park Motel"]], ["Emily and her teenage son are looking for a hotel near the city that offers on-site sports facilities. They need parking for their car and prefer a place where they can have all their meals without leaving the hotel. Weekend entertainment would be a nice bonus.", ["A"], ["The Star Hotel", "York House", "The Grange Hotel", "Rosewood Guesthouse", "The Blue Lion Hotel", "Blantyre Manor", "Victoria House", "The Spring Park Motel"]]], "reference": ["A) The Star Hotel is a five-minute drive from the city center, and all rooms have their own television and telephone. Guests can eat all their meals here - breakfast, lunch and dinner. The hotel has its own large car park. There is a gym and two tennis courts. Entertainment is available at weekends.", "B) York House is between two farms. The hotel arranges dances and other events which you can attend if you wish, or you can walk in the gardens and enjoy the scenery. It is especially popular with people travelling alone and also has a fully equipped business room and internet cafe. All meals are available on request.", "C) The Grange Hotel is outside the city, but hotel staff can collect you from the station and arrange trips in the area by coach. It is close to all the main roads and has a large car park. Although only breakfast is served, there are two good restaurants nearby. Fax, e-mail and photocopying are available.", "D) Rosewood Guesthouse is about one kilometre from the city center. It is easy to reach the city's shopping and entertainment areas or drive into the surrounding countryside. There is a swimming pool in the next street. Dinner is available if booked in advance, and there is a large car park.", "E) The Blue Lion Hotel is on the south side of the city and is just a short taxi ride from the railway station and places of interest. Breakfast only is provided. Events such as talks and shows are organised every evening and are popular both with local people as well as the hotel's guests. Free parking is available in nearby streets.", "F) Twenty kilometres from the city, in the middle of the hills, Blantyre Manor was previously a family home. It is a peaceful place to spend a few days, with very good sports facilities including golf, tennis and a swimming pool. There is a restaurant serving breakfast, lunch and dinner, and plenty of car-parking space.", "G) Victoria House is a family hotel five minutes' walk from the railway and tram station and close to all the city's facilities. It is in the city centre near the shopping mall, where a range of restaurants is available. No car parking or meals except breakfast. Bicycles can be hired from reception.", "H) Just five kilometres from the city center, The Spring Park Motel is very near the motorway with plenty of parking space, so it is convenient for drivers, although it is in the countryside. Meals are not available, but only two kilometres along the motorway there is an excellent cafe where breakfast, lunch and dinner are available."]}]}, {"name": "Use of English", "minutes": 30, "groups": [{"title": "Sentence transformations", "intro": "Complete the second sentence using the word given. Do not change that word. Write up to three words.", "questions": [["Niko really enjoys playing basketball. – ON - Niko is very … basketball.", ["keen on"]], ["Last year, Niko was shown how to play basketball by his older brother. – HIM - Niko's older brother … to play basketball last year.", ["showed him how", "taught him how"]], ["Niko joined a basketball team three years ago. – HAS - Niko … in a basketball team for 3 years.", ["has been"]], ["Niko practises at a stadium quite near his house. – FAR - Niko's house is … from the stadium where he practises.", ["not far", "not far away"]], ["Niko walks to the stadium in ten minutes. – TO - It takes Niko ten minutes … the stadium.", ["to walk to", "to get to"]], ["Niko's team won an important match last week against a strong opponent. – WIN - Last week, Niko's team had a big … a tough team.", ["win against"]]]}, {"title": "Word formation", "intro": "Use the word in capitals to form a word that fits the gap.", "questions": [["Colin McCorquodale has spent a lifetime as a … (TRAVEL)", ["traveler", "traveller"]], ["With the exception of three small and rather … states, he has visited every country in the world. (DANGER)", ["dangerous"]], ["What's more, from each … visited, he sent himself a postcard. (DESTINY)", ["destination"]], ["The result is an … collection of cards (ORDINARY)", ["extraordinary"]], ["that provides a … pictorial record of a fast-changing world. (FASCINATE)", ["fascinating"]], ["Colin’s first … was a printing company in Canada, (EMPLOY)", ["employer"]], ["and it was his … to visit clients across the USA and Latin America. (RESPONSIBLE)", ["responsibility"]], ["Next he joined a UK travel firm with the job of deciding how … various regions were (SUIT)", ["suitable"]], ["for the development of … . (TOUR)", ["tourism"]], ["Many of Colin’s cards … bear the name of the place and the date, (SIMPLE)", ["simply"]], ["but on others he has also noted down his first … of the place. (IMPRESS)", ["impressions", "impression"]]]}, {"title": "Spot the errors", "intro": "Choose three different sentences that contain an error. You may choose them in any order.", "questions": [], "multi": ["In the end, we found a taxi and arrived at the theater on time.", "May 6 was the day on which we got married.", "Matematics are my favourite subject", "I am not sure if she has some brothers.", "Today the train might arrive late because of the weather.", "During I was at home, a salesman called."]}]}];
+const writing = ["You have seen this advertisement online: TALENTED PEOPLE NEEDED Can you sing, dance, play an instrument, tell jokes? We are looking for a young people to take part in our international TV talent shows this January. Individuals or groups. DatesL Friday 2nd and Saturday 3r of February. To apply, write and tell us about yourself/your group and your experience. Indicate which date you prefer and explain why you want to be in the show. Write your letter of application.", "A good friend of yours recently had an fifteenth-birthday party to which many different people were invited. One friend, who lives in a different town, was unable to come to the party. Write a letter to your friend, describing the party and include some details about the people who came and what happened to them. Do not. write any postal addresses. Write your letter", "Your school has a large entrance area that is sometimes used for educational exhibitions. You have been asked to write a report suggesting the type of exhibition which should be put on there next term. You should describe the different things which it will be possible to see in the exhibition and say why you think the school students would enjoy it. Write your report.", "Your class has been doing a project on animals in danger. As part of this project, your teacher has asked you to write a composition giving your opinion on the following question. What can be done to save endangered animals?"];
+const storageKey = 'regional-english-grade9-2026-practice-v1';
+const empty = () => ({answers:{}, retries:{}, writing:{}, topic:0});
+let state = empty();
+try { state = JSON.parse(localStorage.getItem(storageKey)) || state; } catch {}
+let active = 0;
+const nav = document.querySelector('#nav');
+const view = document.querySelector('#view');
+const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {} };
+const node = (tag, value='', className='') => {
+  const el = document.createElement(tag);
+  el.textContent = value;
+  el.className = className;
+  return el;
+};
+function button(label, action, cls='') {
+  const el = node('button',label,cls);
+  el.type = 'button';
+  el.addEventListener('click', action);
+  return el;
+}
+function card(title) {
+  const el = node('section','','card');
+  if (title) el.append(node('h3',title));
+  return el;
+}
+const letters = 'ABCDEFGH';
+const normalize = value => value.toLowerCase().trim().replace(/[.·]\s*m\.?$/,'m').replace(/\bu\.?s\.?a\.?\b/g,'usa').replace(/\bu\.s\.?$/,'us').replace(/[£\s]/g,' ').replace(/,/g,'.').replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();
+const matches = (value, keys) => keys.some(key => normalize(key) === normalize(value));
+const live = (className='') => {
+  const el=node('p','',className);
+  el.setAttribute('role','status');
+  return el;
+};
+const sectionAnswers = s => Object.entries(state.answers).filter(([id]) => id.startsWith(s+'-')).map(([,answer])=>answer);
+const points = s => sectionAnswers(s).filter(answer=>answer.ok).length;
+function navigation() {
+  nav.replaceChildren();
+  [...sections.map(s=>s.name),'Writing'].forEach((name,i)=>{
+    const tab=button(name,()=>open(i));
+    if(active===i) tab.setAttribute('aria-current','true');
+    tab.append(node('span', i===3 ? '40 балл · мұғалім бағалайды' : points(i)+' / 20 балл'));
+    nav.append(tab);
+  });
+}
+function open(index) {
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  active=index;
+  render();
+  window.scrollTo(0,0);
+}
+function speak(text, status) {
+  if (!('speechSynthesis' in window)) { status.textContent='Дыбыстау үшін Safari немесе Chrome браузерін қолданыңыз.'; return; }
+  speechSynthesis.cancel();
+  const parts = text.split(/(?=(?:Mani|James|Interviewer|Rachel): )/g).flatMap(part=>{
+    const speaker=part.match(/^(Mani|James|Interviewer|Rachel): /)?.[1];
+    return (part.replace(/^(Mani|James|Interviewer|Rachel): /,'').match(/[^.!?]+(?:[.!?]+|$)/g)||[]).filter(x=>x.trim()).map(line=>({line,speaker}));
+  });
+  let cancelled=false;
+  const play = (i) => {
+    if(cancelled || !status.isConnected) return;
+    if(i===parts.length){status.textContent='Тыңдалым аяқталды.';return;}
+    const {line,speaker}=parts[i];
+    const voice=new SpeechSynthesisUtterance(line.trim());
+    voice.lang='en-GB'; voice.rate=.93;
+    voice.pitch= speaker==='Mani'||speaker==='Rachel' ? 1.15 : .95;
+    voice.onend=()=>play(i+1);
+    voice.onerror=(event)=>{cancelled=true;if(event.error!=='canceled'&&event.error!=='interrupted') status.textContent='Дыбыс ойнатылмады. Браузердің ағылшынша дыбыстауын тексеріңіз.';};
+    speechSynthesis.speak(voice);
+  };
+  status.textContent='Ойнатылып жатыр…';
+  play(0);
+}
+function references(group, review=false) {
+  const el=node('div');
+  if(group.audio){
+    const row=node('div','','audio');
+    const message=live('muted');
+    row.append(button('▶ Тыңдау',()=>speak(group.audio,message),'primary'),
+      button('Тоқтату',()=>{if('speechSynthesis' in window) speechSynthesis.cancel();message.textContent='Тоқтатылды.';}));
+    el.append(row,message);
+  }
+  if(group.reference || (group.audio && review)){
+    const details=node('details');
+    details.open=Boolean(group.reference && !review);
+    details.append(node('summary', group.audio?'Тыңдалым мәтіні':group.reference.length===8?'Қонақүй сипаттамалары':'Оқылым мәтіні'));
+    (group.reference||[group.audio]).forEach(p=>{const el=node('p',p);el.lang='en';details.append(el);});
+    el.append(details);
+  }
+  return el;
+}
+function question(id, number, data, isReview, onAnswer) {
+  const [prompt,keys,options]=data;
+  const area=node('div','','q');
+  const answers=isReview?state.retries:state.answers;
+  const title=node('p',number+'. '+prompt);
+  title.lang='en';
+  area.append(title);
+  const feedback=live('feedback');
+  const controls=node('div','','options');
+  let buttons=[];
+  function paint() {
+    const given=answers[id];
+    if(!given)return;
+    feedback.className='feedback '+(given.ok?'good':'bad');
+    const showKey=isReview || given.ok;
+    const display=options ? keys[0]+') '+options[letters.indexOf(keys[0])] : keys[0];
+    feedback.textContent=(given.ok?'✓ Дұрыс':'✗ Қате')+(showKey&&!given.ok?' · Дұрыс жауап: '+display:'');
+    buttons.forEach((el,i)=>{
+      el.disabled=!isReview||given.ok;
+      el.classList.remove('good','bad');
+      if(letters[i]===given.value) el.classList.add(given.ok?'good':'bad');
+    });
+  }
+  function answer(value) {
+    if(!value.trim() || (answers[id] && (!isReview || answers[id].ok))) return;
+    answers[id]={value,ok:matches(value,keys)};
+    save();
+    paint();
+    onAnswer();
+  }
+  if(options){
+    buttons=options.map((option,i)=>button(letters[i]+') '+option,()=>answer(letters[i]),'option'));
+    controls.append(...buttons);
+    controls.lang='en';
+  } else {
+    const form=node('form','','field');
+    const input=node('input'); input.value=answers[id]?.value||'';input.required=true;input.autocomplete='off';
+    input.setAttribute('aria-label',number+'-сұрақтың жауабы');
+    const submit=node('button','Тексеру','primary');submit.type='submit';
+    const lock=()=>{const isLocked=answers[id]&&(!isReview||answers[id].ok);input.disabled=Boolean(isLocked);submit.disabled=Boolean(isLocked);};
+    form.addEventListener('submit',event=>{event.preventDefault();answer(input.value);lock();});
+    lock();
+    form.append(input,submit);
+    controls.append(form);
+  }
+  area.append(controls,feedback);
+  paint();
+  return area;
+}
+function multi(group, start, prefix, update) {
+  const area=node('div','','q');
+  const feedback=live('feedback');
+  const keys=['C','D','F'];
+  const current=()=>Array.from({length:3},(_,i)=>state.answers[prefix+i]).filter(Boolean);
+  const buttons=group.multi.map((sentence,i)=>button(letters[i]+') '+sentence,()=>{
+    const picked=current();
+    if(picked.length===3||picked.some(x=>x.value===letters[i])) return;
+    const ok=keys.includes(letters[i]);
+    state.answers[prefix+picked.length]={value:letters[i],ok};
+    save();paint();update();
+    feedback.textContent=(start+picked.length)+'. '+(ok?'✓ Дұрыс':'✗ Қате');
+    feedback.className='feedback '+(ok?'good':'bad');
+  },'option'));
+  const list=node('div','','options');
+  list.lang='en';list.append(...buttons);
+  const count=node('p','','muted');
+  function paint(){
+    const picked=current();
+    count.textContent='Таңдалды '+picked.length+' / 3';
+    buttons.forEach((btn,i)=>{
+      const answer=picked.find(x=>x.value===letters[i]);
+      btn.disabled=Boolean(answer)||picked.length===3;
+      if(answer)btn.classList.add(answer.ok?'good':'bad');
+    });
+  }
+  paint();
+  area.append(count,list,feedback);
+  return area;
+}
+function renderTest(index) {
+  const section=sections[index];
+  const header=card();
+  const title=node('div','','section-head');
+  const label=live('muted');
+  const progress=node('progress');progress.max=20;progress.setAttribute('aria-label','Жауап берілген сұрақ саны');
+  title.append(node('h2',section.name),label);
+  header.append(title,progress);
+  view.append(header);
+  const review=card('Қатемен жұмыс');
+  const reviewBody=node('div');
+  review.append(reviewBody);
+  let number=1;
+  const reviewItems=[];
+  section.groups.forEach((group,g)=>{
+    const el=card('Task '+(g+1)+' · '+group.title);
+    const intro=node('p',group.intro,'muted');intro.lang='en';
+    el.append(intro,references(group));
+    if(group.multi){
+      el.append(multi(group,number,index+'-'+g+'-',update));
+      const multiNumber=number;
+      reviewItems.push({group, multiNumber, groupIndex:g});
+      number+=3;
+    } else {
+      group.questions.forEach((data,i)=>{
+        const id=index+'-'+g+'-'+i;
+        el.append(question(id,number,data,false,update));
+        reviewItems.push({group,id,data,number});
+        number++;
+      });
+    }
+    view.append(el);
+  });
+  view.append(review);
+  function update(){
+    const answers=sectionAnswers(index);
+    label.textContent=points(index)+' / 20 балл · '+answers.length+' / 20 жауап · '+section.minutes+' мин';
+    progress.value=answers.length;
+    navigation();
+    review.hidden=answers.length!==20;
+    if(review.hidden||reviewBody.hasChildNodes()) return;
+    const wrong=answers.filter(a=>!a.ok).length;
+    reviewBody.append(node('p',wrong ? 'Алғашқы нәтиже '+points(index)+' / 20 балл. Қате кеткен тапсырмаларды қайта орында.' : 'Барлық жауап дұрыс. Нәтиже 20 / 20 балл.'));
+    const seen=new Set();
+    const fixOptions=[
+      ['C) Matematics are my favourite subject','Mathematics is my favourite subject.','Mathematics are my favourite subject.'],
+      ['D) I am not sure if she has some brothers.','I am not sure if she has any brothers.','I am not sure if she have any brothers.'],
+      ['F) During I was at home, a salesman called.','While I was at home, a salesman called.','During I were at home, a salesman called.']
+    ];
+    reviewItems.forEach(item=>{
+      if(item.group.multi){
+        const incorrect=Array.from({length:3},(_,i)=>state.answers[index+'-'+item.groupIndex+'-'+i]).filter(x=>!x.ok);
+        const missing=['C','D','F'].filter(letter=>!answers.some(x=>x.ok&&x.value===letter&&Array.from({length:3},(_,i)=>state.answers[index+'-'+item.groupIndex+'-'+i]).includes(x)));
+        missing.forEach((letter,i)=>{
+          const [prompt,...opts]=fixOptions[['C','D','F'].indexOf(letter)];
+          const itemNumber=item.multiNumber+i;
+          reviewBody.append(node('p','Таңдаған жауабың: '+incorrect[i].value,'muted'),
+            question('fix-'+index+'-'+letter,itemNumber,['Choose the corrected sentence: '+prompt,['A'],opts],true,()=>{}));
+        });
+        return;
+      }
+      const first=state.answers[item.id];
+      if(first.ok)return;
+      if(!seen.has(item.group)){reviewBody.append(references(item.group,true));seen.add(item.group);}
+      const options=item.data[2];
+      const given=options?first.value+') '+options[letters.indexOf(first.value)]:first.value;
+      reviewBody.append(node('p','Алғашқы жауап: '+given,'muted'),question(item.id,item.number,item.data,true,()=>{}));
+    });
+    if(index<2)reviewBody.append(button('Келесі бөлім',()=>open(index+1),'primary'));
+    else reviewBody.append(button('Writing бөлімі',()=>open(3),'primary'));
+  }
+  update();
+}
+function renderWriting(){
+  const el=card('Writing · 40 балл');
+  el.append(node('p','Бір тақырыпты таңдап, 120–130 сөз жаз. Жұмысты мұғалім бағалайды. Ұсынылатын уақыт — 40 минут.','muted'));
+  const select=node('select');
+  select.setAttribute('aria-label','Жазылым тақырыбы');
+  ['1. Talent show application','2. A birthday party','3. A school exhibition','4. Endangered animals'].forEach((text,i)=>{const option=node('option',text);option.value=i;select.append(option);});
+  select.value=state.topic;
+  const prompt=node('p');prompt.lang='en';prompt.style.marginTop='14px';
+  const field=node('textarea');field.lang='en';field.setAttribute('aria-label','Writing жауабы');field.placeholder='Write your answer here…';
+  const counter=live('muted');
+  function count(){
+    const words=field.value.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length||0;
+    counter.textContent=words+' сөз / 120–130';
+  }
+  function topic(){prompt.textContent=writing[state.topic];field.value=state.writing[state.topic]||'';count();}
+  select.addEventListener('change',()=>{state.topic=Number(select.value);save();topic();});
+  field.addEventListener('input',()=>{state.writing[state.topic]=field.value;save();count();});
+  const download=button('Жауапты жүктеу',()=>{
+    if(!field.value.trim()){field.focus();return;}
+    const link=node('a');link.href=URL.createObjectURL(new Blob([field.value],{type:'text/plain;charset=utf-8'}));
+    link.download='Olympiad_Writing.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  },'primary');
+  topic();
+  el.append(select,prompt,field,counter,download);
+  const total=card('Тест бөлімдерінің нәтижесі');
+  total.append(node('p',sections.map((s,i)=>s.name+' '+points(i)+'/20').join(' · ')),node('p','Автоматты нәтиже '+sections.reduce((sum,_,i)=>sum+points(i),0)+' / 60 балл. Writing — мұғалімнің бағалауы, 40 баллға дейін.'));
+  view.append(el,total);
+}
+function render(){
+  navigation();
+  view.replaceChildren();
+  if(active<3)renderTest(active);else renderWriting();
+}
+render();
+</script>
+</body>
+</html>
