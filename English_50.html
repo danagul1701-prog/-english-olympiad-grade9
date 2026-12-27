@@ -1,0 +1,115 @@
+<!doctype html><html lang=kk><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>English Lab · Grade 9</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:700px;padding:16px;background:#eff4f7;color:#132d45;font:17px/1.5 system-ui}header,article,details{background:white;padding:20px;border-radius:20px;margin:12px 0}header{background:#103550;color:white}small{color:#85ead4;letter-spacing:2px}h1,h2{margin:6px 0}h1{font-size:30px}h2{font-size:21px}button,input,select{font:inherit;padding:12px;border-radius:12px;border:1px solid #bccdd9;background:white;color:inherit;width:100%;margin:4px 0;text-align:left;cursor:pointer}button:disabled{opacity:1;cursor:default}.go{background:#1451a0;color:white;text-align:center;border:none;font-weight:bold}.yes{background:#dcf8eb;color:#07593d}.no{background:#ffe6e2;color:#89261b}summary{font-weight:bold;cursor:pointer}progress{width:100%;accent-color:#19b99a}#feedback{padding:12px;border-radius:12px;overflow-wrap:anywhere}#feedback:empty{display:none}nav{display:flex;gap:8px}nav button{text-align:center}p{white-space:pre-line}b{color:#115a80}#question{font-weight:600;font-size:19px}
+</style>
+<header><small>GRADE 9   /   OLYMPIAD PRACTICE</small><h1>English Lab</h1><div id=score></div><progress id=bar max=50></progress></header>
+<details><summary>Суреттегі сұрақтардың дұрыс жауаптары</summary>
+<h2>Country study</h2>
+3. <b>B · Nelson’s Column</b> — Трафальгар алаңының ортасындағы ескерткіш.<br>5. <b>A · November</b> — АҚШ-та Алғыс айту күні қарашаның төртінші бейсенбісінде өтеді.
+<h2>Multiple-choice cloze</h2>
+9. <b>B · It</b> was really wonderful to win. Мұнда It сөйлемнің бастауышы болып тұр.<br>10. <b>C · —</b> My birthday party is next month. Next month алдында артикль де, предлог та қажет емес.
+<h2>Word formation</h2>
+12. Colin’s first <b>employer</b> was a printing company in Canada. Компания жұмыс береді, ал employee — қызметкер.
+<h2>Sentence transformation</h2>
+<p>3. Niko <b>has been</b> in a basketball team for three years. Ол әлі де командада.</p>
+<p>5. Ms Hall said to the group, “<b>We are going</b> to visit the art gallery.” Мұғалім де бірге барса, We’re going дейміз. Тек топ барса, You’re going де мүмкін.</p>
+<p>13. Who was responsible <b>for deleting</b> the spreadsheet? Responsible for тіркесінен кейін етістікке -ing жалғанады.</p>
+<p>14. Can you tell me <b>what you said</b> to your coach? Жанама сұрақта did түсіп қалады да, сөз тәртібі хабарлы сөйлемдегідей болады.</p>
+<p>18. I didn’t realise it was against <b>the law</b> to park there. Against the law — заңға қайшы.</p>
+<h2>Spot the errors · C, D, F</h2>
+<p>C. <b>Mathematics is</b> my favourite subject. Пән атауы жекеше түрде қолданылады.</p>
+<p>D. I’m not sure if she has <b>any</b> brothers. Бейтарап күмәнді білдіру үшін any табиғи естіледі. Some белгілі бір болжам бар кезде де қолданыла алады.</p>
+<p>F. <b>While</b> I was at home, a salesman called. While сөзінен кейін сөйлем, during сөзінен кейін зат есім тіркесі келеді.</p>
+A, B және E дұрыс. In the end — ақырында, on which — сол күні, because of the weather — ауа райына байланысты.
+</details>
+<select id=sections aria-label="Бөлім"></select><article><b id=num></b><div id=hint></div><p id=question lang=en></p><div id=answers></div><div id=feedback aria-live=polite></div><nav><button id=prev>← Артқа</button><button class=go id=next>Келесі →</button></nav></article>
+<div id=report></div><button id=retry>Қатемен жұмыс</button><button id=reset>Басынан бастау</button>
+<script>
+const data=`Which London square would you visit to see Nelson’s Column?|Trafalgar Square;Leicester Square;Parliament Square;Russell Square|Нельсон бағаны Трафальгар алаңында орналасқан.
+Which river flows under Tower Bridge?|The Thames;The Severn;The Clyde;The Mersey|Лондондағы Tower Bridge Темза өзенінің үстінен өтеді.
+Which gallery faces Trafalgar Square from the north?|The National Gallery;Tate Modern;The King’s Gallery;The Saatchi Gallery|Алаңның солтүстік жағында Ұлттық галерея тұр.
+In the Arthurian legends, what shape was the knights’ famous table?|Round;Oval;Square;Triangular|Round Table — Дөңгелек үстел.
+Which legendary figure led the Merry Men?|Robin Hood;King Arthur;Merlin;Beowulf|Merry Men — Робин Гудтың серіктері.
+On which day does the US celebrate Thanksgiving?|The fourth Thursday in November;The last Sunday in October;The first Thursday in November;The fourth Friday in November|Қарашадағы төртінші бейсенбі кейде айдың соңғы бейсенбісінен бұрын келеді.
+If 1 November is a Friday, on what date is US Thanksgiving that year?|28 November;21 November;22 November;29 November|Бейсенбі күндері 7, 14, 21 және 28 қарашаға түседі.
+Which US holiday is celebrated on 4 July?|Independence Day;Thanksgiving;Memorial Day;Labor Day|4 шілде — АҚШ Тәуелсіздік күні.
+Which city is the capital of Scotland?|Edinburgh;Glasgow;Cardiff;Belfast|Шотландияның астанасы — Эдинбург.
+Which monument stands on Liberty Island in New York Harbor?|The Statue of Liberty;The Lincoln Memorial;The Washington Monument;The Gateway Arch|Liberty Island аралында Бостандық мүсіні тұр.
+Amina has always enjoyed ___ old jackets into bags.|turning;to turn;turn;turned|Enjoy етістігінен кейін -ing формасы келеді.
+She first became interested ___ design at the age of ten.|in;at;on;for|Interested in — бір нәрсеге қызығу.
+Last spring, she ___ a competition for young designers.|entered;has entered;enters;was enter|Last spring аяқталған уақытты білдіреді, сондықтан Past Simple қажет.
+“___ was a surprise to reach the final,” she said.|It;There;I;What|It was a surprise to… — «… күтпеген жағдай болды».
+The organisers will display her bag ___ next Friday.|—;on;in;the|Next Friday алдында предлог қойылмайды.
+Her aunt helped her ___ the right fabric.|choose;choosing;chose;chosen|Help someone do something. To choose нұсқасы да мүмкін.
+Amina stitched the handles on ___ her aunt cut the lining.|while;during;because of;despite|Her aunt cut — бастауыш пен баяндауышы бар сөйлем.
+___ the exhibition, a reporter interviewed her.|During;While;When;As soon as|The exhibition — зат есім тіркесі.
+She almost missed the interview ___ a delayed bus.|because of;because;although;while|A delayed bus тіркесінің алдында because of келеді.
+She hopes to set ___ a sewing club at school.|up;off;out;aside|Set up a club — клуб құру.
+My first ___ was a small travel agency. (EMPLOY)|employer|Мекеме жұмыс беруші болғандықтан employer қажет.
+Each new ___ receives a staff ID card. (EMPLOY)|employee|Қызметтік куәлік алатын адам — қызметкер.
+The closure of the factory left hundreds without work and increased local ___. (EMPLOY)|unemployment|Жұмыссыздықтың өсуін un- және -ment арқылы білдіреміз.
+It is your ___ to lock the studio. (RESPONSIBLE)|responsibility|Your сөзінен кейін міндетті білдіретін зат есім қажет.
+Leaving a campfire unattended is highly ___. (RESPONSIBLE)|irresponsible|Отты қараусыз қалдыру — жауапсыз әрекет. Теріс мағына үшін ir- қосылады.
+The guide checked whether the route was ___ for beginners. (SUIT)|suitable|Suitable for — біреуге лайықты.
+The judges were deeply ___ by her speech. (IMPRESS)|impressed|Әсер алған адамдарды сипаттағанда -ed қолданылады.
+Her opening line made a strong ___ on the audience. (IMPRESS)|impression|Make an impression on — әсер қалдыру.
+We listened to a ___ account of the expedition. (FASCINATE)|fascinating|Әңгіме қызығушылық тудырады, сондықтан -ing қажет.
+The children watched in ___ as the image appeared. (FASCINATE)|fascination|In fascination — қызыға, таңдана қарау.
+Dana joined the club in 2023 and is still a member. → Dana ___ a member since 2023. (HAS)|has been|Since басталу уақытын көрсетеді. Dana үшін has been қажет.
+We met six years ago and are still friends. → We ___ friends for six years. (HAVE)|have been|We + have been. For уақыт ұзақтығын көрсетеді.
+Who broke the window? → Who was responsible ___ the window? (FOR)|for breaking|Responsible for + breaking.
+Where did you put the keys? → Can you tell me ___ the keys? (WHERE)|where you put|Жанама сұрақта did қолданылмайды. Put өткен шақта өзгермейді.
+What did Sara tell you? → Do you remember ___ you? (WHAT)|what Sara told|Sara бастауышы told етістігінің алдында тұрады.
+The captain said that he and his team were going to train. → The captain said, “___ to train.” (WE, GOING)|we are going/we're going|Капитан өзі де қатысады. Төл сөзде we are going қолданылады.
+Fishing here is illegal. → It is against ___ to fish here. (LAW)|the law|Against the law тіркесінде the артиклі бар.
+They deliver our books by bike. → Our books ___ by bike. (ARE)|are delivered|Көпше түрдегі ырықсыз етіс — are + delivered.
+I regret missing the final. → I should ___ to the final. (GONE)|have gone|Өткен іске өкінгенде should have + V3 қолданылады.
+We would have won with more care. → We would have won if we ___ more careful. (BEEN)|had been|Өткен шақтағы орындалмаған шарт үшін if + had been қажет.
+Physics are my favourite subject.|Physics is my favourite subject.;Physics were my favourite subject.;Physics be my favourite subject.|Пән атауы -s әрпімен аяқталса да, жекеше санмен қиысады.
+During we were waiting, the lights went out.|While we were waiting, the lights went out.;During we waited, the lights went out.;While the wait, the lights went out.|We were waiting сөйлемінің алдында while керек.
+I don’t have no cousins.|I don’t have any cousins.;I don’t have a cousins.;I haven’t got no cousins.|Стандартты ағылшын тілінде don’t сөзімен any қолданылады.
+Can you tell me when does the train leave?|Can you tell me when the train leaves?;Can you tell me when leaves the train?;Can you tell me when the train leave?|Жанама сұрақта the train + leaves тәртібі сақталады.
+She is responsible of checking tickets.|She is responsible for checking tickets.;She is responsible to checking tickets.;She is responsible for check tickets.|Responsible for тіркесінен кейін checking келеді.
+We’ll meet in next week.|We’ll meet next week.;We’ll meet at next week.;We’ll meet on next week.|Next week уақытты өздігінен білдіреді.
+He has been here since three days.|He has been here for three days.;He is here since three days.;He has been here during three days ago.|Three days — уақыт ұзақтығы, сондықтан for қажет.
+The match was cancelled because the fog.|The match was cancelled because of the fog.;The match was cancelled because of it was foggy.;The match was cancelled due the fog.|The fog зат есімінің алдында because of немесе due to қолданылады.
+This is the day on when we first met.|This is the day on which we first met.;This is the day in when we first met.;This is the day on that we first met.|On which немесе жай ғана when қолданылады.
+The photos was taken by my sister.|The photos were taken by my sister.;The photos were took by my sister.;The photos was took by my sister.|Photos көпше түрде. Take етістігінің үшінші формасы — taken.`.split('\n').map(x=>x.split('|'))
+const names=['UK & US Culture','Multiple-choice Cloze','Word Formation','Sentence Transformation','Correct the Error'], $=id=>document.getElementById(id),all=data.map((_,i)=>i)
+let saved={}
+try{saved=JSON.parse(localStorage.english50v2||'{}')}catch{}
+let list=all,pos=all.find(i=>!saved[i])||0
+function button(el,title,fn,cls=''){let b=document.createElement('button');b.textContent=title;b.onclick=fn;b.className=cls;$(el).append(b);return b}
+function norm(t){return t.toLowerCase().replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ').replace(/[.!?]$/,'')}
+function save(){try{localStorage.english50v2=JSON.stringify(saved)}catch{}}
+function draw(){
+let i=list[pos],s=Math.floor(i/10),[q,a,e]=data[i],opts=a.split(';'),key=opts[0].split('/'),r=list!==all&&saved[i]?.pending?null:saved[i],n=Object.keys(saved).length,points=all.filter(j=>saved[j]?.first).length,wrong=all.filter(j=>saved[j]&&!saved[j].ok)
+$('score').textContent='Орындалды '+n+'/50  ·  Алғашқы ұпай '+points+'/50'
+$('bar').value=n
+$('sections').innerHTML=names.map((x,k)=>'<option>'+ (k+1)+'. '+x+' · '+all.filter(j=>Math.floor(j/10)==k&&saved[j]?.first).length+'/10</option>').join('')
+$('sections').selectedIndex=s
+$('num').textContent=(list===all?'':'Қатемен жұмыс · ')+(i+1)+' / 50'
+$('hint').textContent=['Бір жауапты таңда.','Бос орынды толтыр. «—» еш сөз қажет емес дегенді білдіреді.','Жақшадағы сөзді өзгертіп, бір сөз жаз.','Мағынасын сақта. Тірек сөзді қолданып, тек бос орынға қажетті сөздерді жаз.','Қатені түзететін сөйлемді таңда.'][s]
+$('question').textContent=q.replace(' → ','\n→ ')
+$('answers').replaceChildren()
+function check(v){if(!v.trim())return;let ok=key.some(x=>norm(x)==norm(v));saved[i]={v,ok,first:saved[i]?.first??ok};save();draw()}
+if(opts.length>1){let k=[2,1,3,0,1,3,0,2,1,0,1,3,0,2,3,1,2,0,3,2][i%20]%opts.length;if(s===4)k=[1,2,0,2,1,0,1,2,0,2][i-40];opts.unshift(...opts.splice(-k||opts.length));opts.forEach((v,j)=>button('answers','ABCD'[j]+'. '+v,()=>check(v),r?v===a?'yes':v===r.v?'no':'':'').disabled=!!r)}
+else{let t=document.createElement('input');t.placeholder='Жауабың';t.autocomplete='off';t.spellcheck=false;t.value=r?.v||'';t.disabled=!!r;t.onkeydown=x=>{if(x.key==='Enter')check(t.value)};$('answers').append(t);if(!r)button('answers','Тексеру',()=>check(t.value),'go')}
+$('feedback').className=r?r.ok?'yes':'no':''
+$('feedback').textContent=r?(r.ok?'✓ Дұрыс! ':'✗ Қате. Дұрыс жауап — ')+key[0]+'. '+e:''
+$('prev').disabled=!pos
+$('next').textContent=pos===list.length-1?'Қорытынды':'Келесі →'
+$('retry').disabled=!wrong.length;$('retry').textContent='Қатемен жұмыс ('+wrong.length+')'
+$('report').innerHTML=n===50?'<h2>Нәтиже · '+points*2+'%</h2>Түзетілгені '+(50-points-wrong.length)+' · Қалған қате '+wrong.length:''
+if(r&&list===all&&(i%10===9||n===50)){let errors=wrong.filter(j=>Math.floor(j/10)===s);if(errors.length)button('report','Осы бөлімдегі қателерді түзету ('+errors.length+')',()=>redo(errors))}
+if(list!==all)button('report','Негізгі тестке оралу',()=>go(all,all.find(j=>!saved[j])??i))
+}
+function go(l,p){pos=p;list=l;draw();scrollTo(0,0)}
+function redo(l){l.forEach(j=>{saved[j].pending=true});go(l,0)}
+$('sections').onchange=()=>go(all,$('sections').selectedIndex*10)
+$('prev').onclick=()=>go(list,pos-1)
+$('next').onclick=()=>{if(pos+1<list.length)return go(list,pos+1);let j=all.find(k=>!saved[k]);if(j!==undefined)return go(all,j);$('report').scrollIntoView()}
+$('retry').onclick=()=>redo(all.filter(j=>saved[j]&&!saved[j].ok))
+$('reset').onclick=()=>{if(confirm('Барлық нәтижені өшіріп, қайта бастайсың ба?')){saved={};save();go(all,0)}}
+draw()
+</script></html>
